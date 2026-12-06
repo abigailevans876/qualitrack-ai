@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QualiTrack-AI | Enterprise Hospital Clinical Quality Workbench</title>
+  <title>QualiTrack-AI | Hospital Clinical Quality Workbench</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -15,15 +15,15 @@
       --teal-soft: #ccfbf1;
       --blue: #2563eb;
       --blue-soft: #dbeafe;
-      --amber: #d97706;
+      --amber: #b45309;
       --amber-soft: #fef3c7;
-      --red: #dc2626;
+      --red: #b91c1c;
       --red-soft: #fee2e2;
-      --green: #16a34a;
+      --green: #15803d;
       --green-soft: #dcfce7;
       --border: #e2e8f0;
       --text: #0f172a;
-      --muted: #64748b;
+      --muted: #475569;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,18 +46,20 @@
       position: sticky;
       top: 0;
       z-index: 50;
+      flex-wrap: wrap;
+      gap: 12px;
     }
     .brand { display: flex; align-items: center; gap: 14px; }
     .brand-icon {
       width: 38px; height: 38px; border-radius: 10px;
       background: linear-gradient(135deg, var(--teal), #0284c7);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 18px; letter-spacing: -0.5px;
+      font-weight: 800; font-size: 17px;
     }
-    .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand h1 { font-size: 17px; font-weight: 700; }
     .brand p { font-size: 12px; color: #94a3b8; }
 
-    .topbar-controls { display: flex; align-items: center; gap: 16px; }
+    .topbar-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .close-clock {
       background: rgba(255,255,255,0.08);
       border: 1px solid rgba(255,255,255,0.16);
@@ -88,32 +90,14 @@
       cursor: pointer;
     }
 
-    /* Main Workspace Layout */
+    /* Main Workspace */
     .workspace {
       max-width: 1440px;
       margin: 20px auto;
-      padding: 0 24px 40px;
+      padding: 0 24px 44px;
     }
 
-    /* Executive KPI Strip */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 700; }
-    .kpi-val { font-size: 24px; font-weight: 800; margin: 4px 0 2px; color: var(--navy); }
-    .kpi-sub { font-size: 12px; color: var(--muted); }
-
-    /* Role Banner */
+    /* Role Context Banner */
     .role-banner {
       background: var(--surface);
       border-left: 4px solid var(--teal);
@@ -127,6 +111,8 @@
       justify-content: space-between;
       align-items: center;
       font-size: 13px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .role-pill {
       background: var(--teal-soft);
@@ -139,6 +125,24 @@
       text-transform: uppercase;
     }
 
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin: 4px 0 2px; color: var(--navy); }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
     /* Navigation Tabs */
     .nav-tabs {
       display: flex;
@@ -146,6 +150,7 @@
       margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
+      flex-wrap: wrap;
     }
     .tab-btn {
       background: var(--surface);
@@ -159,7 +164,6 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.15s ease;
     }
     .tab-btn:hover { border-color: #94a3b8; color: var(--text); }
     .tab-btn.active {
@@ -168,7 +172,7 @@
       border-color: var(--navy);
     }
     .badge-count {
-      background: var(--amber);
+      background: #d97706;
       color: #fff;
       font-size: 11px;
       padding: 1px 7px;
@@ -176,10 +180,10 @@
       font-weight: 700;
     }
 
-    /* Split Master-Detail Grid */
+    /* Master-Detail Layout */
     .split-layout {
       display: grid;
-      grid-template-columns: 370px 1fr;
+      grid-template-columns: 390px 1fr;
       gap: 20px;
       align-items: start;
     }
@@ -198,11 +202,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .panel-header h2 { font-size: 14px; font-weight: 700; color: var(--navy); }
     .panel-body { padding: 18px; }
 
-    /* 18-Department Readiness List */
+    /* Department List */
     .dept-filter {
       display: flex;
       gap: 6px;
@@ -223,21 +229,23 @@
     }
     .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    .dept-list { max-height: 640px; overflow-y: auto; }
+    .dept-list { max-height: 660px; overflow-y: auto; }
     .dept-item {
-      padding: 11px 16px;
+      padding: 11px 14px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       transition: background 0.12s;
     }
     .dept-item:hover { background: #f8fafc; }
     .dept-item.selected { background: #eff6ff; border-left: 4px solid var(--blue); }
     .dept-item.locked { opacity: 0.55; cursor: not-allowed; }
+    .dept-info { min-width: 0; flex: 1; }
     .dept-name { font-size: 13px; font-weight: 700; color: var(--text); }
-    .dept-meta { font-size: 11px; color: var(--muted); }
+    .dept-meta { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .status-pill {
       font-size: 11px;
@@ -245,13 +253,14 @@
       padding: 3px 8px;
       border-radius: 6px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .st-clean { background: var(--green-soft); color: var(--green); }
     .st-review { background: var(--amber-soft); color: var(--amber); }
     .st-blocked { background: var(--red-soft); color: var(--red); }
     .st-signed { background: var(--blue-soft); color: var(--blue); }
 
-    /* Intake Receipt & Cards */
+    /* Intake Receipt & Summary */
     .receipt-banner {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -287,7 +296,7 @@
     .trio-box h4 { font-size: 11px; text-transform: uppercase; color: var(--muted); }
     .trio-box .num { font-size: 20px; font-weight: 800; margin-top: 2px; }
 
-    /* Fault & Spreadsheet Context Cards */
+    /* Issue & Spreadsheet Context Cards */
     .fault-card {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -301,6 +310,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .fault-grid {
       display: grid;
@@ -331,11 +342,13 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
       margin-bottom: 10px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     .diff-old { color: var(--red); text-decoration: line-through; display: block; margin-bottom: 4px; }
     .diff-new { color: var(--green); font-weight: 700; display: block; }
 
-    /* Buttons & Forms */
+    /* Buttons & Inputs */
     .btn {
       padding: 8px 14px;
       border-radius: 8px;
@@ -354,7 +367,16 @@
     .btn-danger { background: var(--red); color: #fff; }
     .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: var(--text); }
 
-    /* Digest & Scorecard Tables */
+    .input-control {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    /* Tables & Boxes */
     .data-table {
       width: 100%;
       border-collapse: collapse;
@@ -370,7 +392,6 @@
       font-size: 11px;
       text-transform: uppercase;
       color: var(--muted);
-      letter-spacing: 0.4px;
     }
 
     .digest-box {
@@ -383,6 +404,14 @@
     .digest-box.warning {
       background: #fffbeb;
       border-color: #fde68a;
+    }
+
+    .token-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 16px;
     }
 
     .alert-toast {
@@ -407,24 +436,28 @@
 </head>
 <body>
 
-  <!-- Hospital Top Header -->
+  <!-- Top Hospital Navigation Bar -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon">QT</div>
       <div>
-        <h1>QualiTrack-AI &bull; Clinical Quality Reconciliation Workbench</h1>
-        <p>Florida Acute-Care Quality Governance &bull; TJC &bull; CMS &bull; Florida AHCA/DOH</p>
+        <h1>QualiTrack-AI &bull; Hospital Clinical Quality Portal</h1>
+        <p>Florida Acute-Care Quality Reporting &amp; Accreditation Governance (TJC &bull; CMS &bull; AHCA)</p>
       </div>
     </div>
     <div class="topbar-controls">
       <div class="close-clock">Reporting Period: <strong>May 2026 (Close Day 4 of 5)</strong></div>
       <div class="role-box">
-        <label for="roleSelect">Active Role:</label>
+        <label for="roleSelect">Role:</label>
         <select id="roleSelect" onchange="switchRole()">
-          <option value="assoc">Quality Associate (assoc_01)</option>
-          <option value="mgr">Nurse Manager — Surgical (mgr_surgical)</option>
-          <option value="dir">Director of Clinical Quality (dir_quality)</option>
+          <option value="assoc">Quality Management Associate</option>
+          <option value="mgr">Nurse / Department Manager</option>
+          <option value="dir">Director of Clinical Quality</option>
         </select>
+      </div>
+      <div class="role-box hidden" id="mgrUnitBox">
+        <label for="mgrDeptSelect">Assigned Unit:</label>
+        <select id="mgrDeptSelect" onchange="switchManagerUnit()"></select>
       </div>
     </div>
   </header>
@@ -436,10 +469,10 @@
     <!-- Role Context Banner -->
     <div class="role-banner">
       <div>
-        <span class="role-pill" id="rolePill">Quality Associate</span>
-        <span id="roleDesc">Cross-unit triage authority: review formula diffs, verify Metric Health Digests, and sign off all 18 departmental workbooks.</span>
+        <span class="role-pill" id="rolePill">Quality Management Associate</span>
+        <span id="roleDesc">Cross-unit verification authority: review suggested formula updates, verify monthly indicator summaries, certify all 18 units, and publish the hospital scorecard.</span>
       </div>
-      <div style="font-size:12px; color:var(--muted);">Zero-PHI Boundary Active &bull; SHA-256 Audit Ledger</div>
+      <div style="font-size:12px; color:var(--muted);">Zero-PHI Operational Boundary &bull; Tamper-Evident Audit Trail</div>
     </div>
 
     <!-- Executive KPI Strip -->
@@ -447,64 +480,65 @@
       <div class="kpi-card">
         <div class="kpi-label">18-Unit Close Readiness</div>
         <div class="kpi-val" id="kpiReady">12 / 18</div>
-        <div class="kpi-sub">11 Verified Clean &bull; 1 Signed Off</div>
+        <div class="kpi-sub" id="kpiReadySub">11 Verified Clean &bull; 1 Certified</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Open Formula Patches</div>
+        <div class="kpi-label">Pending Formula Updates</div>
         <div class="kpi-val" style="color:var(--amber);" id="kpiPatches">6</div>
-        <div class="kpi-sub">Confidence Gate &ge; 0.85 Passed</div>
+        <div class="kpi-sub">Ready for Quality Associate Review</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Regulatory Guardrail Blocks</div>
+        <div class="kpi-label">Out-of-Bounds Hold</div>
         <div class="kpi-val" style="color:var(--red);" id="kpiBlocked">1</div>
-        <div class="kpi-sub">Surgical SSI Rate 134.0% (&gt;100%)</div>
+        <div class="kpi-sub" id="kpiBlockedSub">Surgical Services (134.0% &gt; 100%)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Audit Ledger Events</div>
+        <div class="kpi-label">Verified Audit Records</div>
         <div class="kpi-val" style="color:var(--teal);" id="kpiLedger">44</div>
-        <div class="kpi-sub">Append-Only SHA-256 Chain</div>
+        <div class="kpi-sub">Immutable Provenance Log</div>
       </div>
     </section>
 
-    <!-- Primary Workbench Tabs -->
-    <nav class="nav-tabs">
+    <!-- Role-Adaptive Navigation Tabs -->
+    <nav class="nav-tabs" id="navTabsBar">
       <button class="tab-btn active" id="tab-triage" onclick="switchTab('triage')">
-        1. Department Close &amp; Formula Triage <span class="badge-count" id="badgeTriage">7</span>
+        <span id="tabTriageLabel">1. Department Close &amp; Formula Review</span>
+        <span class="badge-count" id="badgeTriage">7</span>
       </button>
       <button class="tab-btn" id="tab-scorecard" onclick="switchTab('scorecard')">
-        2. Executive Accreditation Scorecard
+        <span id="tabScorecardLabel">2. Executive Accreditation Scorecard</span>
       </button>
       <button class="tab-btn" id="tab-ledger" onclick="switchTab('ledger')">
-        3. Immutable SHA-256 Audit Ledger
+        <span id="tabLedgerLabel">3. Audit &amp; Provenance Log</span>
       </button>
     </nav>
 
-    <!-- VIEW 1: 18-DEPARTMENT MASTER-DETAIL WORKBENCH -->
+    <!-- VIEW 1: DEPARTMENT WORKSPACE (Adapts to Associate vs. Nurse/Department Manager) -->
     <section id="view-triage" class="split-layout">
-      <!-- Left Column: 18-Department Close Tracker -->
+      <!-- Left Column: Hospital Reporting Units -->
       <aside class="panel">
         <div class="panel-header">
-          <h2>Hospital Reporting Units (18)</h2>
+          <h2 id="leftRailTitle">Hospital Reporting Units (18)</h2>
           <span style="font-size:11px; color:var(--muted);">May 2026</span>
         </div>
-        <div class="dept-filter">
+        <div class="dept-filter" id="deptFilterBar">
           <button class="chip active" onclick="filterDepts('all', this)">All (18)</button>
           <button class="chip" onclick="filterDepts('attention', this)">Needs Review (7)</button>
-          <button class="chip" onclick="filterDepts('clean', this)">Clean / Signed (11)</button>
+          <button class="chip" onclick="filterDepts('clean', this)">Clean / Certified (11)</button>
         </div>
         <div class="dept-list" id="deptList"></div>
       </aside>
 
-      <!-- Right Column: Selected Department Workbook Detail -->
+      <!-- Right Column: Selected Unit Detail -->
       <div class="panel">
         <div class="panel-header">
-          <h2 id="detailTitle">Surgical Services (SURGICAL_SERVICES)</h2>
-          <div style="display:flex; gap:8px;">
+          <h2 id="detailTitle">Surgical Services</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <label class="btn btn-outline" style="cursor:pointer;">
-              Upload New .xlsx
+              Upload Updated Workbook (.xlsx)
               <input type="file" accept=".xlsx,.xlsm" style="display:none;" onchange="simulateLocalUpload(event)" />
             </label>
-            <button class="btn btn-primary" onclick="rerunPipeline()">Re-Run CQ-ARP Scan</button>
+            <button class="btn btn-primary" onclick="rerunPipeline()">Run Workbook Check</button>
           </div>
         </div>
         <div class="panel-body" id="detailBody"></div>
@@ -514,28 +548,39 @@
     <!-- VIEW 2: EXECUTIVE ACCREDITATION SCORECARD -->
     <section id="view-scorecard" class="panel hidden">
       <div class="panel-header">
-        <h2>Hospital-Wide Quality Scorecard &mdash; May 2026 Roll-Up</h2>
-        <div style="display:flex; gap:10px; align-items:center;">
-          <label style="font-size:12px; display:flex; align-items:center; gap:5px; color:var(--muted);">
-            <input type="checkbox" id="day5OverrideChk" /> Day-5 Director Exception Override
-          </label>
-          <button class="btn btn-primary" onclick="publishScorecard()">Publish Executive Scorecard</button>
-        </div>
+        <h2>Hospital-Wide Quality &amp; Accreditation Scorecard &mdash; May 2026</h2>
+        <div id="scorecardHeaderActions" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;"></div>
       </div>
       <div class="panel-body">
+        <!-- Director Day-5 Exception Authorization Box (Visible only to Director of Clinical Quality) -->
+        <div id="directorExceptionPanel" class="token-box hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:14px; color:var(--navy);">Director Oversight: Day-5 Close Exception Authorization</strong>
+            <span class="status-pill st-signed" id="directorTokenStatus">No Active Exception Token</span>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+            Per hospital governance policy, if any department remains on hold or incomplete on Business Day 5, the Director of Clinical Quality may issue a time-limited (24-hour) exception authorization so the Quality Associate can publish the interim scorecard with documented exceptions.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="directorJustification" class="input-control" style="margin-bottom:0; flex:1; min-width:260px;"
+                   placeholder="Enter clinical oversight justification (min. 25 characters)..." />
+            <button class="btn btn-primary" onclick="issueDirectorToken()">Authorize 24-Hr Exception Token</button>
+          </div>
+        </div>
+
         <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-          Aggregates verified departmental indicators and shared feeds (<code>Finance_Official_Patient_Days_FY.xlsx</code>, <code>Infection_Control_Patient_Days_CY2026.xlsx</code>, <code>Hand_Hygiene_Compliance_CY2026.xlsx</code>). Unresolved guardrail blocks prevent publication unless Director Day-5 Exception governance is invoked.
+          Consolidates certified departmental submissions alongside shared hospital feeds (Finance Official Patient Days, Infection Control Denominators, and Hand Hygiene Compliance).
         </p>
         <table class="data-table">
           <thead>
             <tr>
-              <th>Regulatory Body</th>
-              <th>Measure ID &amp; Clinical Indicator</th>
-              <th>Source Unit / Feed</th>
+              <th>Accreditation / Agency</th>
+              <th>Clinical Quality Measure</th>
+              <th>Source Workbook</th>
               <th>Reported Rate</th>
-              <th>Benchmark</th>
-              <th>Governance State</th>
-              <th>Provenance</th>
+              <th>Target</th>
+              <th>Readiness Status</th>
+              <th>Record Verification</th>
             </tr>
           </thead>
           <tbody id="scorecardTableBody"></tbody>
@@ -543,22 +588,22 @@
       </div>
     </section>
 
-    <!-- VIEW 3: APPEND-ONLY SHA-256 AUDIT LEDGER -->
+    <!-- VIEW 3: AUDIT & PROVENANCE LOG -->
     <section id="view-ledger" class="panel hidden">
       <div class="panel-header">
-        <h2>Immutable SHA-256 Governance &amp; Provenance Ledger</h2>
-        <span style="font-size:12px; color:var(--muted);">Tamper-Evident Chained Audit Trail</span>
+        <h2>Tamper-Evident Quality Audit &amp; Provenance Log</h2>
+        <span style="font-size:12px; color:var(--muted);">Survey-Ready Chain of Custody</span>
       </div>
       <div class="panel-body">
         <table class="data-table">
           <thead>
             <tr>
               <th>Timestamp (UTC)</th>
-              <th>Actor &amp; Role</th>
+              <th>Reviewer / Source</th>
               <th>Department</th>
-              <th>Governance Action</th>
-              <th>Rationale / Evidence</th>
-              <th>SHA-256 Hash</th>
+              <th>Action Recorded</th>
+              <th>Clinical &amp; Audit Notes</th>
+              <th>Verification Fingerprint</th>
             </tr>
           </thead>
           <tbody id="ledgerTableBody"></tbody>
@@ -575,10 +620,10 @@
         status: "blocked", cleanCount: 2,
         faults: [
           {
-            id: "flt_surg_01", cell: "C11", type: "RANGE_DRIFT", confidence: 0.96, resolved: false,
-            title: "Silent Row Insertion Drift — Clean Surgical Case Numerator",
+            id: "flt_surg_01", cell: "C11", badge: "Unincluded Rows in Total", confidence: 0.96, resolved: false,
+            title: "Newly Added OR Suites Excluded from Monthly Numerator",
             oldFormula: "=SUM(C3:C7)", newFormula: "=SUM(C3:C10)",
-            explanation: "3 new surgical suites (Rows 8–10) were added below Row 7, leaving C11 summing only C3:C7 and undercounting 44 procedures.",
+            explanation: "3 new surgical suites (Rows 8–10) were added below Row 7, leaving C11 summing only C3:C7 and omitting 44 procedures.",
             rows: [
               { r: 7, label: "OR Suite 3 — Orthopedic", val: "42", added: false },
               { r: 8, label: "OR Suite 4 — Ambulatory (Added May)", val: "19", added: true },
@@ -588,30 +633,30 @@
             ]
           },
           {
-            id: "flt_surg_02", cell: "E14", type: "REF_ERROR", confidence: 0.92, resolved: false,
-            title: "Severed Subsidiary Shift Log Link — Antibiotic Timing",
+            id: "flt_surg_02", cell: "E14", badge: "Broken Link Reference (#REF!)", confidence: 0.92, resolved: false,
+            title: "Disconnected Shift Log Lookup — Antibiotic Prophylaxis",
             oldFormula: "=VLOOKUP(A14,'[May_Surgical_Floor_Log_v2.xlsx]Sheet1'!$A$2:$D$50,#REF!,FALSE)",
             newFormula: "=VLOOKUP(A14,'[May_Surgical_Floor_Log_v2.xlsx]Sheet1'!$A$2:$D$50,4,FALSE)",
-            explanation: "Column index was corrupted to #REF! when shift log columns were reordered. Restored column index 4 (Prophylaxis Timestamp).",
+            explanation: "Column index broke (#REF!) when shift log columns were reordered. Restored column 4 (Prophylaxis Timestamp).",
             rows: [
               { r: 13, label: "Pre-Op Cefazolin <60m", val: "98.2%", added: false },
               { r: 14, label: "Surgical Site Bundle (E14)", val: "#REF! -> 96.4%", footer: true }
             ]
           },
           {
-            id: "flt_surg_03", cell: "E18", type: "BOUNDS_VIOLATION", confidence: 0.0, resolved: false, blocked: true,
-            title: "TJC Regulatory Bounds Violation — SSI Prevention Rate (134.0%)",
-            oldFormula: "=C18/D18", newFormula: "MANUAL REMEDIATION REQUIRED (Numerator 67 > Denominator 50)",
-            explanation: "Filter 5 blocked commit: rate evaluates to 134.0% (>100% ceiling) due to duplicate shift-log import in C18. Nurse Manager source correction required.",
+            id: "flt_surg_03", cell: "E18", badge: "Out-of-Bounds Rate (>100%)", confidence: 0.0, resolved: false, blocked: true,
+            title: "Surgical Site Infection Prevention Rate Exceeds 100% (134.0%)",
+            oldFormula: "=C18/D18", newFormula: "SOURCE CORRECTION REQUIRED (Numerator 67 > Denominator 50)",
+            explanation: "Regulatory range check held this indicator because 67/50 evaluates to 134.0% (>100% maximum). The Nurse / Department Manager must correct duplicate case entries in C18 and re-upload.",
             rows: [
-              { r: 18, label: "SSI Bundle Compliance (E18)", val: "67 / 50 = 134.0% (BLOCKED)", footer: true }
+              { r: 18, label: "SSI Prevention Bundle (E18)", val: "67 / 50 = 134.0% (On Hold)", footer: true }
             ]
           }
         ],
         digest: [
-          { metric: "SCIP-Inf-1 Prophylactic Antibiotic", prior: "96.1%", current: "96.4%", delta: "+0.3%", flag: "Normal" },
-          { metric: "Unplanned Return to OR (30-Day)", prior: "1.4%", current: "1.2%", delta: "-0.2%", flag: "Normal" },
-          { metric: "SSI Prevention Bundle", prior: "95.0%", current: "134.0% (Blocked)", delta: "+39.0%", flag: "Out of Bounds" }
+          { metric: "SCIP-Inf-1 Prophylactic Antibiotic", prior: "96.1%", current: "96.4%", delta: "+0.3%", flag: "Within Range" },
+          { metric: "Unplanned Return to OR (30-Day)", prior: "1.4%", current: "1.2%", delta: "-0.2%", flag: "Within Range" },
+          { metric: "SSI Prevention Bundle", prior: "95.0%", current: "134.0% (On Hold)", delta: "+39.0%", flag: "Out of Bounds" }
         ]
       },
       {
@@ -619,10 +664,10 @@
         file: "ER_CY2026.xlsx", sha: "4d91e07b...91a4c8e2", status: "review", cleanCount: 4,
         faults: [
           {
-            id: "flt_er_01", cell: "C12", type: "RANGE_DRIFT", confidence: 0.95, resolved: false,
-            title: "Silent Range Drift — Sepsis 3-Hour Bundle Numerator",
+            id: "flt_er_01", cell: "C12", badge: "Unincluded Rows in Total", confidence: 0.95, resolved: false,
+            title: "Fast-Track & Pediatric Rows Omitted from Sepsis Bundle Total",
             oldFormula: "=SUM(C4:C9)", newFormula: "=SUM(C4:C11)",
-            explanation: "Fast-Track Pod B and Pediatric Triage rows (C10:C11) were omitted from the sepsis bundle total.",
+            explanation: "Fast-Track Pod B and Pediatric Triage rows (C10:C11) were added in May and excluded from cell C12.",
             rows: [
               { r: 9, label: "Main ED Pod A", val: "64", added: false },
               { r: 10, label: "Fast-Track Pod B (Added)", val: "21", added: true },
@@ -632,8 +677,8 @@
           }
         ],
         digest: [
-          { metric: "SEP-1 Severe Sepsis Bundle", prior: "84.2%", current: "86.8%", delta: "+2.6%", flag: "Normal" },
-          { metric: "Median Door-to-Diagnostic Eval", prior: "18 min", current: "17 min", delta: "-1 min", flag: "Normal" }
+          { metric: "SEP-1 Severe Sepsis 3-Hour Bundle", prior: "84.2%", current: "86.8%", delta: "+2.6%", flag: "Within Range" },
+          { metric: "Median Door-to-Diagnostic Eval", prior: "18 min", current: "17 min", delta: "-1 min", flag: "Within Range" }
         ]
       },
       {
@@ -641,18 +686,16 @@
         file: "ICU_CY2026.xlsx", sha: "7c31b88a...10f9d441", status: "review", cleanCount: 5,
         faults: [
           {
-            id: "flt_icu_01", cell: "E9", type: "REF_ERROR", confidence: 0.91, resolved: false,
-            title: "Deleted Line-Day Denominator Reference (#REF!)",
+            id: "flt_icu_01", cell: "E9", badge: "Broken Cell Reference (#REF!)", confidence: 0.91, resolved: false,
+            title: "Deleted Line-Day Denominator Column (#REF!)",
             oldFormula: "=C9/#REF!", newFormula: "=C9/D9",
-            explanation: "Reference to deleted temporary column F replaced with verified Central Line Days cell D9.",
-            rows: [
-              { r: 9, label: "CLABSI Standardized Rate (E9)", val: "#REF! -> 0.48 per 1,000 days", footer: true }
-            ]
+            explanation: "Reference to deleted temporary column replaced with verified Central Line Days cell D9.",
+            rows: [{ r: 9, label: "CLABSI Rate per 1,000 Line Days (E9)", val: "#REF! -> 0.48", footer: true }]
           }
         ],
         digest: [
-          { metric: "CLABSI Rate per 1,000 Line Days", prior: "0.52", current: "0.48", delta: "-0.04", flag: "Normal" },
-          { metric: "VAP Prevention Bundle", prior: "98.5%", current: "98.9%", delta: "+0.4%", flag: "Normal" }
+          { metric: "CLABSI Rate per 1,000 Line Days", prior: "0.52", current: "0.48", delta: "-0.04", flag: "Within Range" },
+          { metric: "VAP Prevention Bundle", prior: "98.5%", current: "98.9%", delta: "+0.4%", flag: "Within Range" }
         ]
       },
       {
@@ -660,10 +703,10 @@
         file: "Telemetry_PCU_CY2026.xlsx", sha: "9e12a44c...55b1e902", status: "review", cleanCount: 3,
         faults: [
           {
-            id: "flt_tel_01", cell: "C10", type: "RANGE_DRIFT", confidence: 0.94, resolved: false,
-            title: "Silent Range Drift — Fall Prevention Audit",
+            id: "flt_tel_01", cell: "C10", badge: "Unincluded Rows in Total", confidence: 0.94, resolved: false,
+            title: "Added Step-Down Beds Excluded from Fall Audit Total",
             oldFormula: "=SUM(C3:C7)", newFormula: "=SUM(C3:C9)",
-            explanation: "Step-down beds 401–412 added in Rows 8–9 omitted from monthly numerator.",
+            explanation: "Step-down beds added in Rows 8–9 were omitted from the monthly fall prevention numerator.",
             rows: [
               { r: 8, label: "West Wing Step-Down (Added)", val: "38", added: true },
               { r: 9, label: "North Telemetry Pods (Added)", val: "29", added: true },
@@ -671,100 +714,147 @@
             ]
           }
         ],
-        digest: [{ metric: "Assisted Fall Rate per 1,000 Days", prior: "1.8", current: "1.7", delta: "-0.1", flag: "Normal" }]
+        digest: [{ metric: "Assisted Fall Rate per 1,000 Days", prior: "1.8", current: "1.7", delta: "-0.1", flag: "Within Range" }]
       },
       {
         id: "RADIOLOGY", name: "Radiology & Imaging", division: "Ancillary Clinical",
         file: "Radiology_CY2026.xlsx", sha: "2b88f10d...88a2c319", status: "review", cleanCount: 4,
         faults: [
           {
-            id: "flt_rad_01", cell: "E8", type: "DIV_ZERO", confidence: 0.89, resolved: false,
-            title: "Zero-Denominator Guard (#DIV/0!) — Pediatric CT Low-Dose",
+            id: "flt_rad_01", cell: "E8", badge: "Zero Denominator (#DIV/0!)", confidence: 0.89, resolved: false,
+            title: "Zero Pediatric Contrast Scans Caused Division by Zero",
             oldFormula: "=C8/D8", newFormula: "=IF(D8=0,0,C8/D8)",
-            explanation: "Zero pediatric contrast scans occurred in Sub-Unit 3; wrapped ratio in zero-denominator guard.",
+            explanation: "Zero pediatric contrast scans occurred in Sub-Unit 3; added zero-denominator guard.",
             rows: [{ r: 8, label: "Pediatric Dose Compliance (E8)", val: "#DIV/0! -> 0.0% (N=0)", footer: true }]
           }
         ],
-        digest: [{ metric: "Critical Result Notification <30m", prior: "99.1%", current: "99.4%", delta: "+0.3%", flag: "Normal" }]
+        digest: [{ metric: "Critical Result Notification <30m", prior: "99.1%", current: "99.4%", delta: "+0.3%", flag: "Within Range" }]
       },
       {
         id: "PHARMACY", name: "Pharmacy Services", division: "Ancillary Clinical",
         file: "Pharmacy_CY2026.xlsx", sha: "6f44d21e...33c7a108", status: "review", cleanCount: 4,
         faults: [
           {
-            id: "flt_phr_01", cell: "C7", type: "VALUE_ERROR", confidence: 0.90, resolved: false,
-            title: "Text Annotation in Numeric Range (#VALUE!)",
+            id: "flt_phr_01", cell: "C7", badge: "Text in Numeric Field (#VALUE!)", confidence: 0.90, resolved: false,
+            title: "Text Note in Numeric Count Cell (#VALUE!)",
             oldFormula: "=C5+C6", newFormula: "=SUM(C5:C6)",
-            explanation: "Cell C6 contained '14 (pending)' text string causing #VALUE!; SUM(C5:C6) safely aggregates numeric entries.",
+            explanation: "Cell C6 contained '14 (pending)' text causing #VALUE!; SUM safely aggregates numeric values.",
             rows: [{ r: 7, label: "High-Alert Med Double-Check (C7)", val: "#VALUE! -> 412", footer: true }]
           }
         ],
-        digest: [{ metric: "Vancomycin Trough Monitoring", prior: "94.8%", current: "95.2%", delta: "+0.4%", flag: "Normal" }]
+        digest: [{ metric: "Vancomycin Trough Monitoring", prior: "94.8%", current: "95.2%", delta: "+0.4%", flag: "Within Range" }]
       },
       {
         id: "RISK_MANAGEMENT", name: "Risk Management", division: "Quality & Regulatory",
         file: "Risk_Management_CY2026.xlsx", sha: "5a19c77f...72d1b504", status: "review", cleanCount: 3,
         faults: [
           {
-            id: "flt_rsk_01", cell: "D11", type: "BROKEN_PATH", confidence: 0.88, resolved: false,
-            title: "Hard-Coded Local Drive Path (S:\Finance\FY26\...)",
+            id: "flt_rsk_01", cell: "D11", badge: "Disconnected Network Path", confidence: 0.88, resolved: false,
+            title: "Hard-Coded Local S: Drive Path Severed",
             oldFormula: "='S:\Finance\FY26\[Patient_Days.xlsx]FY26'!$D$14",
             newFormula: "='[Finance_Official_Patient_Days_FY.xlsx]FY2026'!$D$14",
-            explanation: "Remapped broken S: network drive reference to canonical shared scorecard feed.",
+            explanation: "Remapped broken S: drive link to canonical Finance Official Patient Days feed.",
             rows: [{ r: 11, label: "AHCA Code 15 Event Rate (D11)", val: "#REF! -> 0.12", footer: true }]
           }
         ],
-        digest: [{ metric: "AHCA Adverse Incident Reporting <15d", prior: "100.0%", current: "100.0%", flag: "Normal", delta: "0.0%" }]
+        digest: [{ metric: "AHCA Adverse Incident Reporting <15d", prior: "100.0%", current: "100.0%", delta: "0.0%", flag: "Within Range" }]
       },
-      { id: "MED_SURG", name: "Medical-Surgical Unit", division: "Critical & Acute Care", file: "Med_Surg_CY2026.xlsx", sha: "1c82...90a1", status: "signed", cleanCount: 6, faults: [], digest: [{ metric: "Catheter-Associated UTI (CAUTI)", prior: "0.61", current: "0.58", delta: "-0.03", flag: "Normal" }] },
-      { id: "CARDIAC_SERVICES", name: "Cardiac Services", division: "Surgical & Procedural", file: "Cardiac_Services_CY2026.xlsx", sha: "8d41...31f2", status: "clean", cleanCount: 5, faults: [], digest: [{ metric: "Door-to-Balloon <90 Min", prior: "97.4%", current: "98.1%", delta: "+0.7%", flag: "Normal" }] },
-      { id: "INFECTION_CONTROL", name: "Infection Control", division: "Quality & Regulatory", file: "Infection_Control_CY2026.xlsx", sha: "3e77...62b9", status: "clean", cleanCount: 6, faults: [], digest: [{ metric: "Hand Hygiene Composite", prior: "93.2%", current: "94.0%", delta: "+0.8%", flag: "Normal" }] },
-      { id: "PSYCHIATRIC_UNIT", name: "Psychiatric Unit", division: "Critical & Acute Care", file: "Psychiatric_Unit_CY2026.xlsx", sha: "9a10...44e8", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "HBIPS-2 Restraint Hours", prior: "0.31", current: "0.28", delta: "-0.03", flag: "Normal" }] },
-      { id: "REHAB", name: "Rehabilitation Services", division: "Ancillary Clinical", file: "Rehab_CY2026.xlsx", sha: "4b29...77c3", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "Functional Gain Discharge Score", prior: "88.5%", current: "89.1%", delta: "+0.6%", flag: "Normal" }] },
-      { id: "RESPIRATORY", name: "Respiratory Therapy", division: "Ancillary Clinical", file: "Respiratory_CY2026.xlsx", sha: "6c55...12d4", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "Spontaneous Breathing Trial", prior: "95.0%", current: "95.6%", delta: "+0.6%", flag: "Normal" }] },
-      { id: "FOOD_NUTRITION", name: "Food & Nutrition", division: "Support Operations", file: "Food_Nutrition_CY2026.xlsx", sha: "2d94...81a7", status: "clean", cleanCount: 3, faults: [], digest: [{ metric: "Malnutrition Screening <24h", prior: "96.8%", current: "97.2%", delta: "+0.4%", flag: "Normal" }] },
-      { id: "LAB_SERVICES", name: "Laboratory Services", division: "Ancillary Clinical", file: "Lab_Services_CY2026.xlsx", sha: "7e13...59f0", status: "clean", cleanCount: 5, faults: [], digest: [{ metric: "Troponin Turnaround <45m", prior: "94.5%", current: "95.1%", delta: "+0.6%", flag: "Normal" }] },
-      { id: "HIM", name: "Health Info Management (HIM)", division: "Quality & Regulatory", file: "HIM_CY2026.xlsx", sha: "5f68...23c1", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "Delinquent Medical Records", prior: "2.1%", current: "1.9%", delta: "-0.2%", flag: "Normal" }] },
-      { id: "FACILITIES", name: "Facilities & Life Safety", division: "Support Operations", file: "Facilities_CY2026.xlsx", sha: "0a37...64b5", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "Environment of Care Rounds", prior: "100.0%", current: "100.0%", delta: "0.0%", flag: "Normal" }] },
-      { id: "EMERGENCY_MGMT", name: "Emergency Management", division: "Support Operations", file: "Emergency_Management_CY2026.xlsx", sha: "8b92...19e6", status: "clean", cleanCount: 3, faults: [], digest: [{ metric: "HVA & Drill Compliance", prior: "100.0%", current: "100.0%", delta: "0.0%", flag: "Normal" }] }
+      { id: "MED_SURG", name: "Medical-Surgical Unit", division: "Critical & Acute Care", file: "Med_Surg_CY2026.xlsx", sha: "1c82...90a1", status: "signed", cleanCount: 6, faults: [], digest: [{ metric: "Catheter-Associated UTI (CAUTI)", prior: "0.61", current: "0.58", delta: "-0.03", flag: "Within Range" }] },
+      { id: "CARDIAC_SERVICES", name: "Cardiac Services", division: "Surgical & Procedural", file: "Cardiac_Services_CY2026.xlsx", sha: "8d41...31f2", status: "clean", cleanCount: 5, faults: [], digest: [{ metric: "Door-to-Balloon <90 Min", prior: "97.4%", current: "98.1%", delta: "+0.7%", flag: "Within Range" }] },
+      { id: "INFECTION_CONTROL", name: "Infection Control", division: "Quality & Regulatory", file: "Infection_Control_CY2026.xlsx", sha: "3e77...62b9", status: "clean", cleanCount: 6, faults: [], digest: [{ metric: "Hand Hygiene Composite", prior: "93.2%", current: "94.0%", delta: "+0.8%", flag: "Within Range" }] },
+      { id: "PSYCHIATRIC_UNIT", name: "Psychiatric Unit", division: "Critical & Acute Care", file: "Psychiatric_Unit_CY2026.xlsx", sha: "9a10...44e8", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "HBIPS-2 Restraint Hours", prior: "0.31", current: "0.28", delta: "-0.03", flag: "Within Range" }] },
+      { id: "REHAB", name: "Rehabilitation Services", division: "Ancillary Clinical", file: "Rehab_CY2026.xlsx", sha: "4b29...77c3", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "Functional Gain Discharge Score", prior: "88.5%", current: "89.1%", delta: "+0.6%", flag: "Within Range" }] },
+      { id: "RESPIRATORY", name: "Respiratory Therapy", division: "Ancillary Clinical", file: "Respiratory_CY2026.xlsx", sha: "6c55...12d4", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "Spontaneous Breathing Trial", prior: "95.0%", current: "95.6%", delta: "+0.6%", flag: "Within Range" }] },
+      { id: "FOOD_NUTRITION", name: "Food & Nutrition", division: "Support Operations", file: "Food_Nutrition_CY2026.xlsx", sha: "2d94...81a7", status: "clean", cleanCount: 3, faults: [], digest: [{ metric: "Malnutrition Screening <24h", prior: "96.8%", current: "97.2%", delta: "+0.4%", flag: "Within Range" }] },
+      { id: "LAB_SERVICES", name: "Laboratory Services", division: "Ancillary Clinical", file: "Lab_Services_CY2026.xlsx", sha: "7e13...59f0", status: "clean", cleanCount: 5, faults: [], digest: [{ metric: "Troponin Turnaround <45m", prior: "94.5%", current: "95.1%", delta: "+0.6%", flag: "Within Range" }] },
+      { id: "HIM", name: "Health Info Management (HIM)", division: "Quality & Regulatory", file: "HIM_CY2026.xlsx", sha: "5f68...23c1", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "Delinquent Medical Records", prior: "2.1%", current: "1.9%", delta: "-0.2%", flag: "Within Range" }] },
+      { id: "FACILITIES", name: "Facilities & Life Safety", division: "Support Operations", file: "Facilities_CY2026.xlsx", sha: "0a37...64b5", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "Environment of Care Rounds", prior: "100.0%", current: "100.0%", delta: "0.0%", flag: "Within Range" }] },
+      { id: "EMERGENCY_MGMT", name: "Emergency Management", division: "Support Operations", file: "Emergency_Management_CY2026.xlsx", sha: "8b92...19e6", status: "clean", cleanCount: 3, faults: [], digest: [{ metric: "HVA & Drill Compliance", prior: "100.0%", current: "100.0%", delta: "0.0%", flag: "Within Range" }] }
     ];
 
     const LEDGER = [
-      { ts: "2026-06-04 14:12:09", actor: "assoc_01 (Quality Associate)", dept: "MED_SURG", action: "WORKBOOK_SIGNED_OFF", note: "Digest verified; all 6 indicators within TJC bounds.", hash: "9f84c1a2e7b3...4410" },
-      { ts: "2026-06-04 13:58:41", actor: "system (CQ-ARP Filter 5)", dept: "SURGICAL_SERVICES", action: "BOUNDS_VIOLATION_BLOCKED", note: "Cell E18 evaluated to 134.0% (>100% ceiling). Commit blocked.", hash: "3c19d8b7a5e2...8921" },
-      { ts: "2026-06-04 13:58:40", actor: "system (CQ-ARP Filter 4)", dept: "SURGICAL_SERVICES", action: "PATCH_PROPOSED", note: "Cell C11 RANGE_DRIFT -> =SUM(C3:C10) (Confidence: 0.96).", hash: "7a02e4f1c9d6...5534" },
-      { ts: "2026-06-04 13:58:39", actor: "mgr_surgical (Nurse Manager)", dept: "SURGICAL_SERVICES", action: "WORKBOOK_INGESTED", note: "Macros stripped; SHA-256 checksum recorded.", hash: "a8f5c2d3b4c3...d2e1" }
+      { ts: "2026-06-04 14:12:09", actor: "Quality Management Associate", dept: "MED_SURG", action: "Unit Certified", note: "Indicator summary verified; all 6 metrics within accreditation bounds.", hash: "9f84c1a2e7b3...4410" },
+      { ts: "2026-06-04 13:58:41", actor: "Automated Range Check", dept: "SURGICAL_SERVICES", action: "Out-of-Bounds Hold", note: "Cell E18 evaluated to 134.0% (>100% ceiling). Returned for source correction.", hash: "3c19d8b7a5e2...8921" },
+      { ts: "2026-06-04 13:58:40", actor: "Formula Reconciliation Engine", dept: "SURGICAL_SERVICES", action: "Patch Suggested", note: "Cell C11 updated to =SUM(C3:C10) to include newly added OR suites (96% match).", hash: "7a02e4f1c9d6...5534" },
+      { ts: "2026-06-04 13:58:39", actor: "Nurse / Department Manager", dept: "SURGICAL_SERVICES", action: "Workbook Submitted", note: "File verified macro-free; digital fingerprint recorded.", hash: "a8f5c2d3b4c3...d2e1" }
     ];
 
     let selectedDeptId = "SURGICAL_SERVICES";
+    let managerAssignedDeptId = "SURGICAL_SERVICES";
     let currentFilter = "all";
     let digestAcknowledged = {};
+    let directorExceptionToken = null;
+
+    // Populate Assigned Unit selector for Nurse / Department Manager role
+    const mgrSelect = document.getElementById("mgrDeptSelect");
+    DEPARTMENTS.forEach(d => {
+      const opt = document.createElement("option");
+      opt.value = d.id;
+      opt.textContent = d.name;
+      mgrSelect.appendChild(opt);
+    });
 
     function showAlert(msg, isErr = false) {
       const el = document.getElementById("globalAlert");
       el.textContent = msg;
       el.className = "alert-toast show " + (isErr ? "alert-err" : "alert-ok");
-      setTimeout(() => { el.classList.remove("show"); }, 5000);
+      setTimeout(() => { el.classList.remove("show"); }, 5500);
     }
 
     function switchRole() {
       const role = document.getElementById("roleSelect").value;
       const pill = document.getElementById("rolePill");
       const desc = document.getElementById("roleDesc");
+      const mgrUnitBox = document.getElementById("mgrUnitBox");
+
+      const tabTriage = document.getElementById("tab-triage");
+      const tabScorecard = document.getElementById("tab-scorecard");
+      const tabLedger = document.getElementById("tab-ledger");
 
       if (role === "mgr") {
-        pill.textContent = "Department Nurse Manager";
-        desc.textContent = "Unit-scoped portal (SURGICAL_SERVICES): upload workbooks, inspect validation warnings, and remediate source counts. Cross-unit sign-off restricted.";
-        selectedDeptId = "SURGICAL_SERVICES";
+        // Nurse / Department Manager: Scoped strictly to their assigned unit's submission & warning status
+        mgrUnitBox.classList.remove("hidden");
+        pill.textContent = "Nurse / Department Manager";
+        desc.textContent = "Unit-scoped submission portal: upload your department's monthly workbook and view syntax/range warnings. Cross-unit scorecards and formula overrides are restricted.";
+        tabTriage.classList.remove("hidden");
+        tabScorecard.classList.add("hidden");
+        tabLedger.classList.add("hidden");
+        document.getElementById("tabTriageLabel").textContent = "My Department Workbook Submission";
+        selectedDeptId = managerAssignedDeptId;
         switchTab("triage");
       } else if (role === "dir") {
+        // Director of Clinical Quality: Executive Scorecard + Day-5 Exception Token + Read-Only Audit Trail
+        mgrUnitBox.classList.add("hidden");
         pill.textContent = "Director of Clinical Quality";
-        desc.textContent = "Executive oversight & Day-5 exception authority: review accreditation roll-ups, inspect SHA-256 provenance, and authorize close publication.";
+        desc.textContent = "Executive oversight & readiness authority: review hospital-wide accreditation roll-ups, inspect audit provenance, and issue Day-5 exception authorizations.";
+        tabTriage.classList.add("hidden");
+        tabScorecard.classList.remove("hidden");
+        tabLedger.classList.remove("hidden");
+        document.getElementById("tabScorecardLabel").textContent = "1. Executive Accreditation Scorecard";
+        document.getElementById("tabLedgerLabel").textContent = "2. Survey Audit & Provenance Log";
         switchTab("scorecard");
       } else {
-        pill.textContent = "Quality Associate";
-        desc.textContent = "Cross-unit triage authority: review formula diffs, verify Metric Health Digests, and sign off all 18 departmental workbooks.";
+        // Quality Management Associate: Full Cross-Unit Triage, Digest Verification, Sign-Off & Scorecard Publication
+        mgrUnitBox.classList.add("hidden");
+        pill.textContent = "Quality Management Associate";
+        desc.textContent = "Cross-unit verification authority: review suggested formula updates, verify monthly indicator summaries, certify all 18 units, and publish the hospital scorecard.";
+        tabTriage.classList.remove("hidden");
+        tabScorecard.classList.remove("hidden");
+        tabLedger.classList.remove("hidden");
+        document.getElementById("tabTriageLabel").textContent = "1. Department Close & Formula Review";
+        document.getElementById("tabScorecardLabel").textContent = "2. Executive Accreditation Scorecard";
+        document.getElementById("tabLedgerLabel").textContent = "3. Audit & Provenance Log";
+        switchTab("triage");
       }
+
+      renderDeptList();
+      renderDetail();
+      renderScorecard();
+    }
+
+    function switchManagerUnit() {
+      managerAssignedDeptId = document.getElementById("mgrDeptSelect").value;
+      selectedDeptId = managerAssignedDeptId;
       renderDeptList();
       renderDetail();
     }
@@ -792,15 +882,18 @@
 
       DEPARTMENTS.forEach(d => {
         const needsReview = d.status === "review" || d.status === "blocked";
-        if (currentFilter === "attention" && !needsReview) return;
-        if (currentFilter === "clean" && needsReview) return;
+        if (role !== "mgr") {
+          if (currentFilter === "attention" && !needsReview) return;
+          if (currentFilter === "clean" && needsReview) return;
+        }
 
-        const isLockedForMgr = (role === "mgr" && d.id !== "SURGICAL_SERVICES");
+        const isLockedForMgr = (role === "mgr" && d.id !== managerAssignedDeptId);
         const div = document.createElement("div");
         div.className = "dept-item" + (d.id === selectedDeptId ? " selected" : "") + (isLockedForMgr ? " locked" : "");
         div.onclick = () => {
           if (isLockedForMgr) {
-            showAlert("RBAC Policy (HTTP 403): Department Nurse Managers may only access their assigned clinical unit (SURGICAL_SERVICES).", true);
+            const assignedName = DEPARTMENTS.find(x => x.id === managerAssignedDeptId).name;
+            showAlert(`Access Restricted (HTTP 403): Nurse / Department Managers may only view their assigned unit (${assignedName}).`, true);
             return;
           }
           selectedDeptId = d.id;
@@ -809,12 +902,12 @@
         };
 
         let badgeHtml = `<span class="status-pill st-clean">Verified Clean</span>`;
-        if (d.status === "signed") badgeHtml = `<span class="status-pill st-signed">Signed Off</span>`;
-        if (d.status === "review") badgeHtml = `<span class="status-pill st-review">${d.faults.filter(f=>!f.resolved).length} Patch Needed</span>`;
-        if (d.status === "blocked") badgeHtml = `<span class="status-pill st-blocked">Bounds Blocked</span>`;
+        if (d.status === "signed") badgeHtml = `<span class="status-pill st-signed">Certified</span>`;
+        if (d.status === "review") badgeHtml = `<span class="status-pill st-review">${d.faults.filter(f=>!f.resolved).length} Update Needed</span>`;
+        if (d.status === "blocked") badgeHtml = `<span class="status-pill st-blocked">Out of Bounds</span>`;
 
         div.innerHTML = `
-          <div>
+          <div class="dept-info">
             <div class="dept-name">${d.name}</div>
             <div class="dept-meta">${d.division} &bull; ${d.file}</div>
           </div>
@@ -827,7 +920,7 @@
     function renderDetail() {
       const dept = DEPARTMENTS.find(d => d.id === selectedDeptId);
       const role = document.getElementById("roleSelect").value;
-      document.getElementById("detailTitle").textContent = `${dept.name} (${dept.id})`;
+      document.getElementById("detailTitle").textContent = `${dept.name} — Monthly Workbook`;
 
       const openFaults = dept.faults.filter(f => !f.resolved);
       const blockedFaults = openFaults.filter(f => f.blocked);
@@ -836,30 +929,30 @@
       let html = `
         <div class="receipt-banner">
           <div>
-            <div style="font-size:13px; font-weight:700;">Intake File: ${dept.file}</div>
-            <div style="font-size:12px; color:var(--muted);">Filter 1 Macro Check: Passed (0 VBA macros) &bull; Division: ${dept.division}</div>
+            <div style="font-size:13px; font-weight:700;">Submitted File: ${dept.file}</div>
+            <div style="font-size:12px; color:var(--muted);">Security &amp; Macro Scan: Passed (0 macros) &bull; Division: ${dept.division}</div>
           </div>
-          <div class="hash-badge">SHA-256: ${dept.sha}</div>
+          <div class="hash-badge">Record ID: ${dept.sha}</div>
         </div>
 
         <div class="summary-trio">
           <div class="trio-box">
-            <h4>Auto-Validated Metrics</h4>
+            <h4>Validated Indicators</h4>
             <div class="num" style="color:var(--green);">${dept.cleanCount}</div>
           </div>
           <div class="trio-box">
-            <h4>Pending Formula Patches</h4>
+            <h4>Formula Updates Needed</h4>
             <div class="num" style="color:var(--amber);">${openFaults.filter(f=>!f.blocked).length}</div>
           </div>
           <div class="trio-box">
-            <h4>Guardrail Blocks (Filter 5)</h4>
+            <h4>Out-of-Bounds Holds</h4>
             <div class="num" style="color:var(--red);">${blockedFaults.length}</div>
           </div>
         </div>
       `;
 
       if (openFaults.length > 0) {
-        html += `<h3 style="font-size:14px; margin-bottom:10px; color:var(--navy);">Isolated Formula &amp; Guardrail Exceptions</h3>`;
+        html += `<h3 style="font-size:14px; margin-bottom:10px; color:var(--navy);">Detected Formula &amp; Range Warnings</h3>`;
         openFaults.forEach(f => {
           const rowsHtml = f.rows.map(r => `
             <tr class="${r.added ? 'row-added' : ''} ${r.footer ? 'row-footer' : ''}">
@@ -869,29 +962,36 @@
             </tr>
           `).join("");
 
-          const actionControls = f.blocked
-            ? `<button class="btn btn-danger" onclick="showAlert('Filter 5 Hard Guardrail: 134.0% violates TJC 0%–100% bounds. Nurse Manager must upload corrected numerator workbook.', true)">Commit Blocked (Out of Bounds)</button>`
-            : `<button class="btn btn-success" onclick="approvePatch('${dept.id}', '${f.id}')">Approve &amp; Apply Patch (C=${f.confidence.toFixed(2)})</button>`;
+          let actionControls = "";
+          if (role === "mgr") {
+            actionControls = f.blocked
+              ? `<div style="font-size:12px; color:var(--red); font-weight:700;">Action Required: Please correct numerator count in your local Excel file and click "Upload Updated Workbook (.xlsx)" above.</div>`
+              : `<div style="font-size:12px; color:var(--muted); font-style:italic;">Queued for Quality Management Associate verification. No further unit action required unless source counts changed.</div>`;
+          } else {
+            actionControls = f.blocked
+              ? `<button class="btn btn-danger" onclick="showAlert('Out-of-Bounds Hold: 134.0% exceeds the 100% accreditation ceiling. The Nurse / Department Manager must upload a corrected workbook.', true)">Hold Active — Awaiting Unit Correction</button>`
+              : `<button class="btn btn-success" onclick="approvePatch('${dept.id}', '${f.id}')">Accept &amp; Apply Formula Update (${(f.confidence*100).toFixed(0)}% Match)</button>`;
+          }
 
           html += `
             <div class="fault-card">
               <div class="fault-head">
                 <div>
-                  <span class="status-pill ${f.blocked ? 'st-blocked' : 'st-review'}" style="margin-right:8px;">${f.type}</span>
+                  <span class="status-pill ${f.blocked ? 'st-blocked' : 'st-review'}" style="margin-right:8px;">${f.badge}</span>
                   <strong style="font-size:13px;">Cell ${f.cell}: ${f.title}</strong>
                 </div>
-                <span style="font-size:12px; color:var(--muted);">${f.blocked ? 'Filter 5 Block' : 'Confidence: ' + (f.confidence*100).toFixed(0) + '%'}</span>
+                <span style="font-size:12px; color:var(--muted);">${f.blocked ? 'Source Hold' : 'Match Confidence: ' + (f.confidence*100).toFixed(0) + '%'}</span>
               </div>
               <div class="fault-grid">
                 <div>
-                  <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">WORKBOOK CONTEXT (${dept.file})</div>
+                  <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">SPREADSHEET CONTEXT (${dept.file})</div>
                   <table class="mini-sheet">
-                    <thead><tr><th>Cell</th><th>Clinical Line Item</th><th>Value</th></tr></thead>
+                    <thead><tr><th>Row</th><th>Clinical Measure / Line Item</th><th>Value</th></tr></thead>
                     <tbody>${rowsHtml}</tbody>
                   </table>
                 </div>
                 <div>
-                  <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">PROPOSED FORMULA RECONCILIATION</div>
+                  <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">FORMULA COMPARISON</div>
                   <div class="diff-box">
                     <span class="diff-old">- ${f.oldFormula}</span>
                     <span class="diff-new">+ ${f.newFormula}</span>
@@ -903,45 +1003,53 @@
             </div>
           `;
         });
+      } else {
+        html += `
+          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:14px; font-size:13px; color:#166534; margin-bottom:14px;">
+            <strong>All Workbook Checks Passed:</strong> Zero broken links, unincluded rows, or out-of-bounds values detected for ${dept.name}.
+          </div>
+        `;
       }
 
-      // Mandatory Metric Health Digest & Sign-Off Gate
-      const digestRows = dept.digest.map(m => `
-        <tr>
-          <td><strong>${m.metric}</strong></td>
-          <td>${m.prior}</td>
-          <td>${m.current}</td>
-          <td>${m.delta}</td>
-          <td><span class="status-pill ${m.flag === 'Normal' ? 'st-clean' : 'st-blocked'}">${m.flag}</span></td>
-        </tr>
-      `).join("");
+      // Metric Health Digest & Certification Gate: Visible ONLY to Quality Management Associate (per Table 6 RBAC)
+      if (role === "assoc") {
+        const digestRows = dept.digest.map(m => `
+          <tr>
+            <td><strong>${m.metric}</strong></td>
+            <td>${m.prior}</td>
+            <td>${m.current}</td>
+            <td>${m.delta}</td>
+            <td><span class="status-pill ${m.flag === 'Within Range' ? 'st-clean' : 'st-blocked'}">${m.flag}</span></td>
+          </tr>
+        `).join("");
 
-      const isAck = !!digestAcknowledged[dept.id];
-      const canSign = (role !== "mgr") && openFaults.length === 0 && isAck && dept.status !== "signed";
+        const isAck = !!digestAcknowledged[dept.id];
+        const canSign = openFaults.length === 0 && isAck && dept.status !== "signed";
 
-      html += `
-        <div class="digest-box ${openFaults.length > 0 ? 'warning' : ''}">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <strong style="font-size:13px; color:var(--navy);">Mandatory Metric Health Digest (Prior Month vs. May 2026)</strong>
-            <span style="font-size:11px; color:var(--muted);">Digest Gate: ${isAck ? 'DIGEST_VIEWED Verified' : 'Awaiting Review'}</span>
+        html += `
+          <div class="digest-box ${openFaults.length > 0 ? 'warning' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong style="font-size:13px; color:var(--navy);">Monthly Indicator Summary &amp; Variance Check (Apr vs. May 2026)</strong>
+              <span style="font-size:11px; color:var(--muted);">${isAck ? 'Summary Reviewed ✓' : 'Review Required Before Certification'}</span>
+            </div>
+            <table class="data-table" style="background:#fff; border-radius:8px; overflow:hidden; margin-bottom:12px;">
+              <thead>
+                <tr><th>Clinical Quality Indicator</th><th>Apr 2026</th><th>May 2026</th><th>Monthly Change</th><th>Range Status</th></tr>
+              </thead>
+              <tbody>${digestRows}</tbody>
+            </table>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <label style="font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" ${isAck ? 'checked' : ''} onchange="toggleDigest('${dept.id}', this.checked)" />
+                I have reviewed the indicator summary and confirmed numerator/denominator alignment.
+              </label>
+              <button class="btn btn-success" ${canSign ? '' : 'disabled'} onclick="signOffUnit('${dept.id}')">
+                ${dept.status === 'signed' ? 'Unit Certified for Scorecard ✓' : 'Certify Unit for Executive Scorecard'}
+              </button>
+            </div>
           </div>
-          <table class="data-table" style="background:#fff; border-radius:8px; overflow:hidden; margin-bottom:12px;">
-            <thead>
-              <tr><th>Clinical Quality Indicator</th><th>Apr 2026</th><th>May 2026</th><th>MoM Delta</th><th>Bounds Check</th></tr>
-            </thead>
-            <tbody>${digestRows}</tbody>
-          </table>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <label style="font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px; cursor:pointer;">
-              <input type="checkbox" ${isAck ? 'checked' : ''} onchange="toggleDigest('${dept.id}', this.checked)" />
-              I have inspected the Metric Health Digest and verified numerator/denominator alignment.
-            </label>
-            <button class="btn btn-success" ${canSign ? '' : 'disabled'} onclick="signOffUnit('${dept.id}')">
-              ${dept.status === 'signed' ? 'Unit Signed Off ✓' : 'Sign Off Unit for Executive Scorecard'}
-            </button>
-          </div>
-        </div>
-      `;
+        `;
+      }
 
       body.innerHTML = html;
     }
@@ -949,17 +1057,12 @@
     function toggleDigest(deptId, checked) {
       digestAcknowledged[deptId] = checked;
       if (checked) {
-        addLedger("assoc_01 (Quality Associate)", deptId, "DIGEST_VIEWED", "Metric Health Digest SHA-256 hash acknowledged.");
+        addLedger("Quality Management Associate", deptId, "Summary Verified", "Reviewed monthly indicator summary and variance check.");
       }
       renderDetail();
     }
 
     function approvePatch(deptId, faultId) {
-      const role = document.getElementById("roleSelect").value;
-      if (role === "mgr") {
-        showAlert("RBAC Policy (HTTP 403): Nurse Managers cannot adjudicate AI formula patches. Switch to Quality Associate.", true);
-        return;
-      }
       const dept = DEPARTMENTS.find(d => d.id === deptId);
       const fault = dept.faults.find(f => f.id === faultId);
       fault.resolved = true;
@@ -968,8 +1071,8 @@
       if (dept.faults.every(f => f.resolved)) {
         dept.status = "clean";
       }
-      addLedger("assoc_01 (Quality Associate)", deptId, "PATCH_APPROVED", `Approved ${fault.cell} (${fault.newFormula}) with confidence ${fault.confidence}.`);
-      showAlert(`Applied verified formula patch to ${dept.name} cell ${fault.cell}.`);
+      addLedger("Quality Management Associate", deptId, "Formula Updated", `Accepted update for cell ${fault.cell} (${fault.newFormula}).`);
+      showAlert(`Applied verified formula update to ${dept.name} cell ${fault.cell}.`);
       updateKpis();
       renderDeptList();
       renderDetail();
@@ -978,8 +1081,8 @@
     function signOffUnit(deptId) {
       const dept = DEPARTMENTS.find(d => d.id === deptId);
       dept.status = "signed";
-      addLedger("assoc_01 (Quality Associate)", deptId, "WORKBOOK_SIGNED_OFF", "All indicators validated within regulatory bounds; promoted to Executive Scorecard.");
-      showAlert(`${dept.name} signed off and promoted to the May 2026 Executive Scorecard.`);
+      addLedger("Quality Management Associate", deptId, "Unit Certified", "All indicators validated within accreditation bounds and promoted to Executive Scorecard.");
+      showAlert(`${dept.name} certified and promoted to the May 2026 Executive Scorecard.`);
       updateKpis();
       renderDeptList();
       renderDetail();
@@ -987,7 +1090,7 @@
 
     function rerunPipeline() {
       const dept = DEPARTMENTS.find(d => d.id === selectedDeptId);
-      showAlert(`CQ-ARP Filters 1–5 executed on ${dept.file}: ${dept.cleanCount} clean metrics, ${dept.faults.filter(f=>!f.resolved).length} open exceptions.`);
+      showAlert(`Workbook check completed for ${dept.file}: ${dept.cleanCount} validated indicators, ${dept.faults.filter(f=>!f.resolved).length} open warnings.`);
     }
 
     function simulateLocalUpload(ev) {
@@ -1000,26 +1103,57 @@
         dept.status = "clean";
         dept.digest[2].current = "96.0%";
         dept.digest[2].delta = "+1.0%";
-        dept.digest[2].flag = "Normal";
+        dept.digest[2].flag = "Within Range";
       }
-      addLedger("mgr_surgical (Nurse Manager)", dept.id, "WORKBOOK_UPLOADED", `Uploaded corrected file ${file.name}; Filter 5 bounds check passed.`);
-      showAlert(`Ingested ${file.name}: Filter 1–5 validation passed with 0 out-of-bounds violations.`);
+      addLedger("Nurse / Department Manager", dept.id, "Workbook Uploaded", `Uploaded corrected file ${file.name}; all indicators within 0%–100% bounds.`);
+      showAlert(`Uploaded ${file.name}: File security scan and range validation passed with zero out-of-bounds holds.`);
       updateKpis();
       renderDeptList();
       renderDetail();
     }
 
+    function issueDirectorToken() {
+      const text = document.getElementById("directorJustification").value.trim();
+      if (text.length < 25) {
+        showAlert("Please enter at least 25 characters explaining the clinical oversight rationale for the Day-5 exception.", true);
+        return;
+      }
+      directorExceptionToken = "DIR-EXC-2026-05-" + Math.random().toString(16).substring(2, 8).toUpperCase();
+      document.getElementById("directorTokenStatus").textContent = `Token Issued: ${directorExceptionToken} (Valid 24h)`;
+      addLedger("Director of Clinical Quality", "HOSPITAL_WIDE", "Day-5 Exception Authorized", `Issued 24-hour exception token (${directorExceptionToken}): ${text}`);
+      showAlert(`Authorized 24-hour Day-5 Exception Token (${directorExceptionToken}). The Quality Management Associate may now publish the interim scorecard.`);
+    }
+
     function renderScorecard() {
+      const role = document.getElementById("roleSelect").value;
+      const headerActions = document.getElementById("scorecardHeaderActions");
+      const dirPanel = document.getElementById("directorExceptionPanel");
+
+      // Show Day-5 Exception Panel only to Director of Clinical Quality; Show Publish button only to Quality Associate
+      if (role === "dir") {
+        dirPanel.classList.remove("hidden");
+        headerActions.innerHTML = `<span style="font-size:12px; color:var(--muted); font-weight:600;">Read-Only Executive Oversight View</span>`;
+      } else {
+        dirPanel.classList.add("hidden");
+        const tokenBadge = directorExceptionToken
+          ? `<span class="status-pill st-signed">Director Token Active: ${directorExceptionToken}</span>`
+          : `<span style="font-size:12px; color:var(--muted);">No Director Exception Token</span>`;
+        headerActions.innerHTML = `
+          ${tokenBadge}
+          <button class="btn btn-primary" onclick="publishScorecard()">Publish Monthly Scorecard</button>
+        `;
+      }
+
       const tbody = document.getElementById("scorecardTableBody");
       const surg = DEPARTMENTS.find(d => d.id === "SURGICAL_SERVICES");
       const surgBlocked = surg.status === "blocked";
 
       const rows = [
-        { body: "The Joint Commission", measure: "SCIP-Inf-1: Surgical Site Infection Prevention", src: "Surgical_Services_CY2026.xlsx (E18)", rate: surgBlocked ? "134.0% (BLOCKED)" : "96.0%", target: "≥ 95.0%", state: surgBlocked ? "st-blocked" : "st-signed", label: surgBlocked ? "Blocked (Filter 5)" : "Verified", sha: "a8f5c2d3...d2e1f" },
-        { body: "CMS Core Measures", measure: "SEP-1: Severe Sepsis 3-Hour Bundle", src: "ER_CY2026.xlsx (E12)", rate: "86.8%", target: "≥ 85.0%", state: "st-clean", label: "Ready for Close", sha: "4d91e07b...c8e2" },
-        { body: "The Joint Commission", measure: "CLABSI Rate per 1,000 Central Line Days", src: "ICU_CY2026.xlsx + Infection_Control_Patient_Days_CY2026.xlsx", rate: "0.48", target: "≤ 0.60", state: "st-clean", label: "FY/CY Reconciled", sha: "7c31b88a...d441" },
-        { body: "Florida AHCA / DOH", measure: "Code 15 Adverse Incident Reporting (<15 Days)", src: "Risk_Management_CY2026.xlsx + Finance_Official_Patient_Days_FY.xlsx", rate: "100.0%", target: "100.0%", state: "st-clean", label: "Ready for Close", sha: "5a19c77f...b504" },
-        { body: "Hospital Operational KPI", measure: "Composite Hospital Hand Hygiene Adherence", src: "Hand_Hygiene_Compliance_CY2026.xlsx", rate: "94.0%", target: "≥ 92.0%", state: "st-signed", label: "Signed Off", sha: "3e77c901...62b9" }
+        { body: "The Joint Commission", measure: "SCIP-Inf-1: Surgical Site Infection Prevention", src: "Surgical_Services_CY2026.xlsx", rate: surgBlocked ? "134.0% (On Hold)" : "96.0%", target: "≥ 95.0%", state: surgBlocked ? "st-blocked" : "st-signed", label: surgBlocked ? "Out-of-Bounds Hold" : "Verified", sha: "a8f5c2d3...d2e1f" },
+        { body: "CMS Core Measures", measure: "SEP-1: Severe Sepsis 3-Hour Bundle", src: "ER_CY2026.xlsx", rate: "86.8%", target: "≥ 85.0%", state: "st-clean", label: "Ready for Close", sha: "4d91e07b...c8e2" },
+        { body: "The Joint Commission", measure: "CLABSI Rate per 1,000 Central Line Days", src: "ICU_CY2026.xlsx + Infection Control Feed", rate: "0.48", target: "≤ 0.60", state: "st-clean", label: "FY/CY Reconciled", sha: "7c31b88a...d441" },
+        { body: "Florida AHCA / DOH", measure: "Code 15 Adverse Incident Reporting (<15 Days)", src: "Risk_Management_CY2026.xlsx + Finance Patient Days", rate: "100.0%", target: "100.0%", state: "st-clean", label: "Ready for Close", sha: "5a19c77f...b504" },
+        { body: "Hospital Operational KPI", measure: "Composite Hospital Hand Hygiene Adherence", src: "Hand_Hygiene_Compliance_CY2026.xlsx", rate: "94.0%", target: "≥ 92.0%", state: "st-signed", label: "Certified", sha: "3e77c901...62b9" }
       ];
 
       tbody.innerHTML = rows.map(r => `
@@ -1036,20 +1170,13 @@
     }
 
     function publishScorecard() {
-      const role = document.getElementById("roleSelect").value;
-      const override = document.getElementById("day5OverrideChk").checked;
       const surgBlocked = DEPARTMENTS.find(d => d.id === "SURGICAL_SERVICES").status === "blocked";
-
-      if (role !== "dir") {
-        showAlert("RBAC Policy (HTTP 403): Only the Director of Clinical Quality may publish the Executive Scorecard.", true);
+      if (surgBlocked && !directorExceptionToken) {
+        showAlert("Publication Blocked: Surgical Services has an unresolved Out-of-Bounds Hold (134.0%). Remediate the unit workbook or obtain a Day-5 Exception Token from the Director of Clinical Quality.", true);
         return;
       }
-      if (surgBlocked && !override) {
-        showAlert("Publication Blocked: Surgical Services has an unresolved Filter 5 bounds violation (134.0%). Remediate or check Day-5 Director Exception Override.", true);
-        return;
-      }
-      addLedger("dir_quality (Director of Clinical Quality)", "ALL_UNITS", "SCORECARD_PUBLISHED", override ? "Published with Day-5 Director Exception Token." : "All 18 units verified clean and published.");
-      showAlert("Executive Accreditation Scorecard published to hospital leadership with immutable SHA-256 provenance.");
+      addLedger("Quality Management Associate", "HOSPITAL_WIDE", "Scorecard Published", directorExceptionToken ? `Published May 2026 Scorecard using Director Exception Token ${directorExceptionToken}.` : "All 18 units certified clean and published.");
+      showAlert("May 2026 Executive Accreditation Scorecard published with full provenance verification.");
     }
 
     function renderLedger() {
@@ -1082,6 +1209,7 @@
       const blocked = DEPARTMENTS.reduce((acc, d) => acc + d.faults.filter(f => !f.resolved && f.blocked).length, 0);
 
       document.getElementById("kpiReady").textContent = `${ready} / 18`;
+      document.getElementById("kpiReadySub").textContent = `${ready - signed} Verified Clean • ${signed} Certified`;
       document.getElementById("kpiPatches").textContent = openPatches;
       document.getElementById("kpiBlocked").textContent = blocked;
       document.getElementById("badgeTriage").textContent = openPatches + blocked;
