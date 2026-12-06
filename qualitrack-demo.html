@@ -3,727 +3,1093 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QualiTrack-AI | Clinical Quality &amp; Formula Reconciliation</title>
+  <title>QualiTrack-AI | Enterprise Hospital Clinical Quality Workbench</title>
   <style>
     :root {
-      --navy: #0f172a;
-      --slate-800: #1e293b;
-      --slate-600: #475569;
-      --slate-200: #e2e8f0;
-      --slate-50: #f8fafc;
-      --blue: #2563eb;
-      --blue-dark: #1d4ed8;
-      --blue-soft: #eff6ff;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #0f2942;
+      --navy-light: #1e3a5f;
       --teal: #0d9488;
-      --green: #16a34a;
-      --green-soft: #f0fdf4;
+      --teal-soft: #ccfbf1;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
       --amber: #d97706;
+      --amber-soft: #fef3c7;
       --red: #dc2626;
-      --red-soft: #fef2f2;
+      --red-soft: #fee2e2;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: #f1f5f9;
-      color: var(--navy);
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
     }
 
-    .navbar {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    /* Top Hospital Navigation Bar */
+    .topbar {
+      background: var(--navy);
       color: #fff;
-      padding: 14px 32px;
+      padding: 14px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+      border-bottom: 3px solid var(--teal);
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
     .brand { display: flex; align-items: center; gap: 14px; }
-    .brand-title { font-size: 19px; font-weight: 700; margin: 0; }
-    .brand-sub { font-size: 12px; color: #94a3b8; display: block; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal), #0284c7);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px; letter-spacing: -0.5px;
+    }
+    .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand p { font-size: 12px; color: #94a3b8; }
+
+    .topbar-controls { display: flex; align-items: center; gap: 16px; }
+    .close-clock {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .close-clock strong { color: #5eead4; }
 
     .role-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 6px 14px;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--navy-light);
+      padding: 6px 12px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid #334155;
+      font-size: 12px;
     }
-    .role-box label { font-size: 12px; color: #cbd5e1; font-weight: 600; }
+    .role-box label { color: #cbd5e1; font-weight: 600; }
     .role-box select {
       background: #0f172a;
       color: #fff;
       border: 1px solid #475569;
-      padding: 5px 10px;
       border-radius: 6px;
-      font-size: 13px;
+      padding: 4px 8px;
+      font-size: 12px;
       font-weight: 600;
-    }
-
-    .wrapper { max-width: 1180px; margin: 24px auto; padding: 0 20px; }
-
-    .stepper {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .step-btn {
-      background: #fff;
-      border: 2px solid var(--slate-200);
-      border-radius: 10px;
-      padding: 14px 18px;
-      text-align: left;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
     }
-    .step-btn.active {
-      border-color: var(--blue);
-      background: var(--blue-soft);
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12);
-    }
-    .step-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--slate-200);
-      color: var(--slate-800);
-      font-weight: 700;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .step-btn.active .step-num { background: var(--blue); color: #fff; }
-    .step-label { font-weight: 700; font-size: 14px; display: block; }
-    .step-desc { font-size: 12px; color: var(--slate-600); }
 
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .card {
-      background: #fff;
-      border: 1px solid var(--slate-200);
-      border-radius: 12px;
-      padding: 22px 24px;
-      margin-bottom: 18px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    /* Main Workspace Layout */
+    .workspace {
+      max-width: 1440px;
+      margin: 20px auto;
+      padding: 0 24px 40px;
     }
-    .card h2 { margin: 0 0 6px; font-size: 18px; }
-    .card p.subtitle { margin: 0 0 18px; color: var(--slate-600); font-size: 14px; }
 
-    .kpi-grid {
+    /* Executive KPI Strip */
+    .kpi-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
-    .kpi {
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin: 4px 0 2px; color: var(--navy); }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    /* Role Banner */
+    .role-banner {
+      background: var(--surface);
+      border-left: 4px solid var(--teal);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .role-pill {
+      background: var(--teal-soft);
+      color: #0f766e;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-right: 8px;
+      text-transform: uppercase;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: #94a3b8; color: var(--text); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .badge-count {
+      background: var(--amber);
+      color: #fff;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Split Master-Detail Grid */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 14px 18px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-header h2 { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .panel-body { padding: 18px; }
+
+    /* 18-Department Readiness List */
+    .dept-filter {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
       background: #fff;
-      border: 1px solid var(--slate-200);
+      flex-wrap: wrap;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .dept-list { max-height: 640px; overflow-y: auto; }
+    .dept-item {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.12s;
+    }
+    .dept-item:hover { background: #f8fafc; }
+    .dept-item.selected { background: #eff6ff; border-left: 4px solid var(--blue); }
+    .dept-item.locked { opacity: 0.55; cursor: not-allowed; }
+    .dept-name { font-size: 13px; font-weight: 700; color: var(--text); }
+    .dept-meta { font-size: 11px; color: var(--muted); }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .st-clean { background: var(--green-soft); color: var(--green); }
+    .st-review { background: var(--amber-soft); color: var(--amber); }
+    .st-blocked { background: var(--red-soft); color: var(--red); }
+    .st-signed { background: var(--blue-soft); color: var(--blue); }
+
+    /* Intake Receipt & Cards */
+    .receipt-banner {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .kpi-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--slate-600); font-weight: 700; }
-    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--navy); }
+    .hash-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
 
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--slate-600); margin-bottom: 5px; }
-    .field input, .field select {
+    .summary-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .trio-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .trio-box h4 { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+    .trio-box .num { font-size: 20px; font-weight: 800; margin-top: 2px; }
+
+    /* Fault & Spreadsheet Context Cards */
+    .fault-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .fault-head {
+      padding: 11px 15px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .fault-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 14px 15px;
+    }
+
+    .mini-sheet {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
+      border-collapse: collapse;
+      font-size: 12px;
     }
+    .mini-sheet th, .mini-sheet td {
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      text-align: left;
+    }
+    .mini-sheet th { background: #f1f5f9; color: var(--muted); font-weight: 700; }
+    .row-added { background: #fef9c3; }
+    .row-footer { background: #eff6ff; font-weight: 700; }
 
-    .btn {
-      padding: 10px 16px;
+    .diff-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      border: 1px solid transparent;
-      font-size: 13px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .diff-old { color: var(--red); text-decoration: line-through; display: block; margin-bottom: 4px; }
+    .diff-new { color: var(--green); font-weight: 700; display: block; }
+
+    /* Buttons & Forms */
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: 700;
+      border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .btn:hover { opacity: 0.92; }
     .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
     .btn-success { background: var(--green); color: #fff; }
+    .btn-success:disabled { background: #94a3b8; cursor: not-allowed; }
     .btn-danger { background: var(--red); color: #fff; }
-    .btn-outline { background: #fff; border-color: #cbd5e1; color: var(--slate-800); }
+    .btn-outline { background: #fff; border: 1px solid #cbd5e1; color: var(--text); }
 
-    .fault-card {
-      border: 1px solid var(--slate-200);
-      border-left: 4px solid var(--amber);
+    /* Digest & Scorecard Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .data-table th, .data-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+    }
+
+    .digest-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
       border-radius: 10px;
-      padding: 16px 18px;
-      margin-bottom: 14px;
-      background: var(--slate-50);
+      padding: 15px;
+      margin-top: 16px;
     }
-    .fault-card.verified { border-left-color: var(--green); background: #fff; }
-    .fault-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
-    .badge { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .badge-blue { background: #dbeafe; color: #1e40af; }
-    .badge-amber { background: #fef3c7; color: #92400e; }
-    .badge-green { background: #dcfce7; color: #166534; }
-    .badge-red { background: #fee2e2; color: #991b1b; }
-
-    .diff-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
-    .diff-pane { padding: 10px 12px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
-    .diff-pane.old { background: var(--red-soft); border: 1px solid #fecaca; color: #991b1b; }
-    .diff-pane.new { background: var(--green-soft); border: 1px solid #bbf7d0; color: #166534; }
-    .diff-pane span { display: block; font-family: sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; opacity: 0.8; }
-
-    .action-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
-    .action-bar input { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
-
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    th { background: var(--slate-50); text-align: left; padding: 10px 12px; font-size: 12px; color: var(--slate-600); border-bottom: 2px solid var(--slate-200); }
-    td { padding: 10px 12px; border-bottom: 1px solid var(--slate-200); font-size: 13px; }
-    pre.console {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      overflow-x: auto;
-      margin: 12px 0 0;
+    .digest-box.warning {
+      background: #fffbeb;
+      border-color: #fde68a;
     }
 
-    #toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--navy);
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 8px;
+    .alert-toast {
+      padding: 12px 16px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      margin-bottom: 16px;
       display: none;
-      z-index: 999;
-      max-width: 440px;
+    }
+    .alert-toast.show { display: block; }
+    .alert-err { background: var(--red-soft); color: #991b1b; border: 1px solid #fca5a5; }
+    .alert-ok { background: var(--green-soft); color: #166534; border: 1px solid #86efac; }
+
+    .hidden { display: none !important; }
+    @media (max-width: 1024px) {
+      .split-layout { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .fault-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <header class="navbar">
+  <!-- Hospital Top Header -->
+  <header class="topbar">
     <div class="brand">
-      <!-- Custom QualiTrack-AI Clinical Shield + Spreadsheet Grid SVG Logo -->
-      <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="QualiTrack-AI Logo">
-        <defs>
-          <linearGradient id="qtGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#3b82f6"/>
-            <stop offset="100%" stop-color="#0d9488"/>
-          </linearGradient>
-        </defs>
-        <path d="M24 3L7 10V22.5C7 33.4 14.25 43.5 24 46C33.75 43.5 41 33.4 41 22.5V10L24 3Z" fill="url(#qtGrad)" stroke="#93c5fd" stroke-width="1.5"/>
-        <rect x="14" y="14" width="20" height="15" rx="2.5" fill="#ffffff" fill-opacity="0.95"/>
-        <line x1="14" y1="19" x2="34" y2="19" stroke="#2563eb" stroke-width="1.4"/>
-        <line x1="21" y1="14" x2="21" y2="29" stroke="#93c5fd" stroke-width="1.2"/>
-        <line x1="28" y1="14" x2="28" y2="29" stroke="#93c5fd" stroke-width="1.2"/>
-        <circle cx="33" cy="32" r="8" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
-        <path d="M29.5 32L32 34.5L36.8 29.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      <div class="brand-icon">QT</div>
       <div>
-        <h1 class="brand-title">QualiTrack-AI <span style="font-weight:400; color:#93c5fd;">| CQ-ARP</span></h1>
-        <span class="brand-sub">Clinical Quality Audit &amp; Formula Reconciliation Workbench</span>
+        <h1>QualiTrack-AI &bull; Clinical Quality Reconciliation Workbench</h1>
+        <p>Florida Acute-Care Quality Governance &bull; TJC &bull; CMS &bull; Florida AHCA/DOH</p>
       </div>
     </div>
-
-    <div class="role-box">
-      <label for="roleSelect">Active RBAC Role:</label>
-      <select id="roleSelect" onchange="notify('Switched active role to ' + this.value)">
-        <option value="Department_Manager">Department Nurse Manager (mgr_01)</option>
-        <option value="Quality_Associate" selected>Quality Associate (assoc_01)</option>
-        <option value="Quality_Director">Quality Director (dir_01)</option>
-      </select>
+    <div class="topbar-controls">
+      <div class="close-clock">Reporting Period: <strong>May 2026 (Close Day 4 of 5)</strong></div>
+      <div class="role-box">
+        <label for="roleSelect">Active Role:</label>
+        <select id="roleSelect" onchange="switchRole()">
+          <option value="assoc">Quality Associate (assoc_01)</option>
+          <option value="mgr">Nurse Manager — Surgical (mgr_surgical)</option>
+          <option value="dir">Director of Clinical Quality (dir_quality)</option>
+        </select>
+      </div>
     </div>
   </header>
 
-  <div class="wrapper">
-    <!-- KPI BAR -->
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-title">Active Workbook Session</div>
-        <div class="kpi-val" id="kpiUploadId" style="font-size:15px; font-family:monospace;">upl_2026_05_surg01</div>
+  <main class="workspace">
+    <!-- Global Alert Banner -->
+    <div id="globalAlert" class="alert-toast"></div>
+
+    <!-- Role Context Banner -->
+    <div class="role-banner">
+      <div>
+        <span class="role-pill" id="rolePill">Quality Associate</span>
+        <span id="roleDesc">Cross-unit triage authority: review formula diffs, verify Metric Health Digests, and sign off all 18 departmental workbooks.</span>
       </div>
-      <div class="kpi">
-        <div class="kpi-title">Faults Isolated (Filter 2–5)</div>
-        <div class="kpi-val" id="kpiFaultCount">3</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-title">Confidence Gate (Filter 4)</div>
-        <div class="kpi-val" style="color:var(--blue);">&ge; 0.85</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-title">TJC Bounds Guardrail (Filter 5)</div>
-        <div class="kpi-val" style="color:var(--teal);">0% – 100%</div>
-      </div>
+      <div style="font-size:12px; color:var(--muted);">Zero-PHI Boundary Active &bull; SHA-256 Audit Ledger</div>
     </div>
 
-    <!-- 3-STEP WORKFLOW NAVIGATION -->
-    <div class="stepper">
-      <button class="step-btn active" id="nav-upload" onclick="switchTab('upload')">
-        <span class="step-num">1</span>
-        <div>
-          <span class="step-label">Department Upload Portal</span>
-          <span class="step-desc">Ingest .xlsx &amp; run Filters 1–5</span>
-        </div>
-      </button>
-      <button class="step-btn" id="nav-hitl" onclick="switchTab('hitl')">
-        <span class="step-num">2</span>
-        <div>
-          <span class="step-label">HITL Diff &amp; Sign-Off</span>
-          <span class="step-desc">Adjudicate patches &amp; verify digest</span>
-        </div>
-      </button>
-      <button class="step-btn" id="nav-scorecard" onclick="switchTab('scorecard')">
-        <span class="step-num">3</span>
-        <div>
-          <span class="step-label">Executive Scorecard</span>
-          <span class="step-desc">Publish &amp; inspect SHA-256 provenance</span>
-        </div>
-      </button>
-    </div>
+    <!-- Executive KPI Strip -->
+    <section class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">18-Unit Close Readiness</div>
+        <div class="kpi-val" id="kpiReady">12 / 18</div>
+        <div class="kpi-sub">11 Verified Clean &bull; 1 Signed Off</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Open Formula Patches</div>
+        <div class="kpi-val" style="color:var(--amber);" id="kpiPatches">6</div>
+        <div class="kpi-sub">Confidence Gate &ge; 0.85 Passed</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Regulatory Guardrail Blocks</div>
+        <div class="kpi-val" style="color:var(--red);" id="kpiBlocked">1</div>
+        <div class="kpi-sub">Surgical SSI Rate 134.0% (&gt;100%)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Audit Ledger Events</div>
+        <div class="kpi-val" style="color:var(--teal);" id="kpiLedger">44</div>
+        <div class="kpi-sub">Append-Only SHA-256 Chain</div>
+      </div>
+    </section>
 
-    <!-- STEP 1: UPLOAD PORTAL -->
-    <section id="panel-upload" class="panel active">
-      <div class="card">
-        <h2>Step 1: Departmental Workbook Submission</h2>
-        <p class="subtitle">Select a departmental scenario or attach a <code>.xlsx</code> workbook to execute Filter 1 (SHA-256 &amp; macro strip), Filter 2 (AST dependency graph), Filter 3 (semantic table anchoring), Filter 4 (confidence-gated patch synthesis), and Filter 5 (TJC bounds check).</p>
+    <!-- Primary Workbench Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" id="tab-triage" onclick="switchTab('triage')">
+        1. Department Close &amp; Formula Triage <span class="badge-count" id="badgeTriage">7</span>
+      </button>
+      <button class="tab-btn" id="tab-scorecard" onclick="switchTab('scorecard')">
+        2. Executive Accreditation Scorecard
+      </button>
+      <button class="tab-btn" id="tab-ledger" onclick="switchTab('ledger')">
+        3. Immutable SHA-256 Audit Ledger
+      </button>
+    </nav>
 
-        <div class="form-grid">
-          <div class="field">
-            <label for="deptSelect">Clinical Unit Scenario</label>
-            <select id="deptSelect">
-              <option value="SURGICAL_SERVICES">SURGICAL_SERVICES (Range Drift + #REF! + 134% Bounds Violation)</option>
-              <option value="ORTHOPEDICS">ORTHOPEDICS (Template Redesign &gt;30% Drift Suspension)</option>
-              <option value="TRANSPLANT_UNIT">TRANSPLANT_UNIT (Clean Control Workbook — 0 Faults)</option>
-            </select>
+    <!-- VIEW 1: 18-DEPARTMENT MASTER-DETAIL WORKBENCH -->
+    <section id="view-triage" class="split-layout">
+      <!-- Left Column: 18-Department Close Tracker -->
+      <aside class="panel">
+        <div class="panel-header">
+          <h2>Hospital Reporting Units (18)</h2>
+          <span style="font-size:11px; color:var(--muted);">May 2026</span>
+        </div>
+        <div class="dept-filter">
+          <button class="chip active" onclick="filterDepts('all', this)">All (18)</button>
+          <button class="chip" onclick="filterDepts('attention', this)">Needs Review (7)</button>
+          <button class="chip" onclick="filterDepts('clean', this)">Clean / Signed (11)</button>
+        </div>
+        <div class="dept-list" id="deptList"></div>
+      </aside>
+
+      <!-- Right Column: Selected Department Workbook Detail -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 id="detailTitle">Surgical Services (SURGICAL_SERVICES)</h2>
+          <div style="display:flex; gap:8px;">
+            <label class="btn btn-outline" style="cursor:pointer;">
+              Upload New .xlsx
+              <input type="file" accept=".xlsx,.xlsm" style="display:none;" onchange="simulateLocalUpload(event)" />
+            </label>
+            <button class="btn btn-primary" onclick="rerunPipeline()">Re-Run CQ-ARP Scan</button>
           </div>
-          <div class="field">
-            <label for="periodInput">Reporting Period (YYYY-MM)</label>
-            <input id="periodInput" value="2026-05" />
-          </div>
         </div>
-
-        <div class="field" style="margin-bottom:16px;">
-          <label for="filePicker">Optional Local .xlsx / .xlsm File</label>
-          <input id="filePicker" type="file" accept=".xlsx,.xlsm" />
-        </div>
-
-        <div class="action-bar">
-          <button class="btn btn-primary" onclick="runIngestion()">Run CQ-ARP Pipeline (Filters 1–5)</button>
-          <button class="btn btn-outline" onclick="switchTab('hitl')">Proceed to Step 2: HITL Review Queue &rarr;</button>
-        </div>
-
-        <pre class="console" id="uploadOutput"></pre>
+        <div class="panel-body" id="detailBody"></div>
       </div>
     </section>
 
-    <!-- STEP 2: HITL DIFF REVIEW WORKSPACE -->
-    <section id="panel-hitl" class="panel">
-      <div class="card">
-        <h2>Step 2: Quality Associate Human-in-the-Loop (HITL) Workbench</h2>
-        <p class="subtitle">Review isolated formula faults side-by-side, accept high-confidence patches (<code>C &ge; 0.85</code>) or enter manual overrides, view the Metric Health Digest, and commit batch sign-off.</p>
-
-        <div class="action-bar" style="margin-bottom:16px;">
-          <button class="btn btn-outline" onclick="viewHealthDigest()">1. View Metric Health Digest (DIGEST_VIEWED)</button>
-          <button class="btn btn-success" onclick="batchSignOff()">2. Batch Sign-Off Clean Metrics</button>
-          <button class="btn btn-danger" onclick="rejectWorkbook()">Reject Entire Workbook</button>
+    <!-- VIEW 2: EXECUTIVE ACCREDITATION SCORECARD -->
+    <section id="view-scorecard" class="panel hidden">
+      <div class="panel-header">
+        <h2>Hospital-Wide Quality Scorecard &mdash; May 2026 Roll-Up</h2>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <label style="font-size:12px; display:flex; align-items:center; gap:5px; color:var(--muted);">
+            <input type="checkbox" id="day5OverrideChk" /> Day-5 Director Exception Override
+          </label>
+          <button class="btn btn-primary" onclick="publishScorecard()">Publish Executive Scorecard</button>
         </div>
-
-        <div id="digestBox"></div>
-        <div id="faultList"></div>
+      </div>
+      <div class="panel-body">
+        <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+          Aggregates verified departmental indicators and shared feeds (<code>Finance_Official_Patient_Days_FY.xlsx</code>, <code>Infection_Control_Patient_Days_CY2026.xlsx</code>, <code>Hand_Hygiene_Compliance_CY2026.xlsx</code>). Unresolved guardrail blocks prevent publication unless Director Day-5 Exception governance is invoked.
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Regulatory Body</th>
+              <th>Measure ID &amp; Clinical Indicator</th>
+              <th>Source Unit / Feed</th>
+              <th>Reported Rate</th>
+              <th>Benchmark</th>
+              <th>Governance State</th>
+              <th>Provenance</th>
+            </tr>
+          </thead>
+          <tbody id="scorecardTableBody"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- STEP 3: EXECUTIVE SCORECARD -->
-    <section id="panel-scorecard" class="panel">
-      <div class="card">
-        <h2>Step 3: Executive Joint Commission Scorecard &amp; Audit Ledger</h2>
-        <p class="subtitle">Enforces NFR-03 and NFR-07: only <code>Associate-Verified</code> metrics appear in the published monthly scorecard, each linked to an immutable SHA-256 audit hash.</p>
-
-        <div class="action-bar" style="margin-bottom:14px;">
-          <button class="btn btn-success" onclick="publishScorecard()">Publish Verified Metrics (2026-05)</button>
-        </div>
-
-        <div id="scorecardOutput"></div>
-        <h3 style="margin-top:22px; font-size:15px;">Immutable Append-Only Audit Ledger (SHA-256 Hash Chain)</h3>
-        <div id="auditTable"></div>
+    <!-- VIEW 3: APPEND-ONLY SHA-256 AUDIT LEDGER -->
+    <section id="view-ledger" class="panel hidden">
+      <div class="panel-header">
+        <h2>Immutable SHA-256 Governance &amp; Provenance Ledger</h2>
+        <span style="font-size:12px; color:var(--muted);">Tamper-Evident Chained Audit Trail</span>
+      </div>
+      <div class="panel-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Timestamp (UTC)</th>
+              <th>Actor &amp; Role</th>
+              <th>Department</th>
+              <th>Governance Action</th>
+              <th>Rationale / Evidence</th>
+              <th>SHA-256 Hash</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerTableBody"></tbody>
+        </table>
       </div>
     </section>
-  </div>
-
-  <div id="toast"></div>
+  </main>
 
   <script>
-    const SCENARIOS = {
-      SURGICAL_SERVICES: {
-        upload_id: "upl_2026_05_surg01",
-        department_id: "SURGICAL_SERVICES",
-        filename: "SURGICAL_SERVICES_2026_05.xlsx",
-        file_sha256: "a8f5c2d3e4b1a790441f8c2d9e103b7a6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f",
-        clean_metrics: [
-          { metric_id: "TJC_SURG_01", indicator: "Pre-Op Antibiotic Timing", formula: "=SUM(D3:D10)/SUM(E3:E10)", value: "96.5%", state: "Auto-Validated" },
-          { metric_id: "TJC_SURG_02", indicator: "Surgical Safety Checklist", formula: "=SUM(F3:F10)/SUM(G3:G10)", value: "99.0%", state: "Auto-Validated" }
-        ],
-        faults: [
-          {
-            fault_id: "flt_982e4b01",
-            coord: "Monthly_Summary!C11",
-            fault_type: "RANGE_DRIFT",
-            status: "AI-Patch-Proposed",
-            corrupted_formula: "=SUM(C3:C7)",
-            proposed_formula: "=SUM(C3:C10)",
-            confidence: 0.94,
-            rationale: "Filter 3 detected +3 inserted per-diem nurse rows (C8:C10) above 'Total Monthly Adherence'. Expanded range to restore full denominator coverage (S_anchor=1.0, S_AST_sim=0.86, S_compiler=1.0).",
-            evaluated_value: "96.0%"
-          },
-          {
-            fault_id: "flt_982e4b02",
-            coord: "Monthly_Summary!F11",
-            fault_type: "REF_ERROR",
-            status: "AI-Patch-Proposed",
-            corrupted_formula: "=SUM(F3:#REF!)",
-            proposed_formula: "=SUM(F3:F10)",
-            confidence: 0.91,
-            rationale: "Filter 2 isolated #REF! token. Filter 3 bound table span between header F2 and footer F11; sandboxed compiler pre-check PASSED.",
-            evaluated_value: "95.2%"
-          },
-          {
-            fault_id: "flt_982e4b03",
-            coord: "Monthly_Summary!E12",
-            fault_type: "BOUNDS_VIOLATION",
-            status: "Manual-Triage-Required",
-            corrupted_formula: "=C12/D12 (268 / 200 = 134.0%)",
-            proposed_formula: null,
-            confidence: null,
-            rationale: "Filter 5 blocked silent regulatory violation: numerator (268) exceeds denominator (200), yielding 134.0% (> 100% TJC ceiling). Enter valid override formula or reject workbook.",
-            evaluated_value: "BLOCKED"
-          }
-        ]
-      },
-      ORTHOPEDICS: {
-        upload_id: "upl_2026_05_orth04",
-        department_id: "ORTHOPEDICS",
-        filename: "ORTHOPEDICS_2026_05.xlsx",
-        file_sha256: "f1e2d3c4b5a697887766554433221100ffeeddccbbaa99887766554433221100",
-        clean_metrics: [
-          { metric_id: "TJC_ORTH_01", indicator: "VTE Prophylaxis Rate", formula: "=SUM(C3:C10)/SUM(D3:D10)", value: "94.0%", state: "Auto-Validated" }
-        ],
-        faults: [
-          {
-            fault_id: "flt_orth_771",
-            coord: "Monthly_Summary!G11",
-            fault_type: "REF_ERROR",
-            status: "Manual-Triage-Required",
-            corrupted_formula: "=SUM(G3:#REF!)",
-            proposed_formula: null,
-            confidence: 0.52,
-            rationale: "NFR-08 Guardrail Triggered: 41.7% of semantic table headers modified (> 30% structural redesign threshold). Automated patching suspended; manual Associate triage required.",
-            evaluated_value: "SUSPENDED"
-          }
-        ]
-      },
-      TRANSPLANT_UNIT: {
-        upload_id: "upl_2026_05_tran16",
-        department_id: "TRANSPLANT_UNIT",
-        filename: "TRANSPLANT_UNIT_2026_05.xlsx",
-        file_sha256: "99aa88bb77cc66dd55ee44ff33221100aabbccddeeff00112233445566778899",
-        clean_metrics: [
-          { metric_id: "TJC_TRAN_01", indicator: "Immunosuppressant Protocol", formula: "=SUM(C3:C10)/SUM(D3:D10)", value: "98.5%", state: "Auto-Validated" },
-          { metric_id: "TJC_TRAN_02", indicator: "30-Day Graft Monitoring", formula: "=SUM(E3:E10)/SUM(F3:F10)", value: "97.2%", state: "Auto-Validated" }
-        ],
-        faults: []
-      }
-    };
-
-    let state = JSON.parse(JSON.stringify(SCENARIOS.SURGICAL_SERVICES));
-    let digestViewed = false;
-    let workbookStatus = "IN_REVIEW";
-    let publishedMetrics = [];
-    let auditLog = [
+    const DEPARTMENTS = [
       {
-        audit_id: "aud_init_001",
-        event: "WORKBOOK_INGESTED",
-        actor: "mgr_01 (Department_Manager)",
-        detail: "Ingested SURGICAL_SERVICES_2026_05.xlsx; isolated 3 faults",
-        hash: "7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069"
-      }
+        id: "SURGICAL_SERVICES", name: "Surgical Services", division: "Surgical & Procedural",
+        file: "Surgical_Services_CY2026.xlsx", sha: "a8f5c2d3...b4c3d2e1f",
+        status: "blocked", cleanCount: 2,
+        faults: [
+          {
+            id: "flt_surg_01", cell: "C11", type: "RANGE_DRIFT", confidence: 0.96, resolved: false,
+            title: "Silent Row Insertion Drift — Clean Surgical Case Numerator",
+            oldFormula: "=SUM(C3:C7)", newFormula: "=SUM(C3:C10)",
+            explanation: "3 new surgical suites (Rows 8–10) were added below Row 7, leaving C11 summing only C3:C7 and undercounting 44 procedures.",
+            rows: [
+              { r: 7, label: "OR Suite 3 — Orthopedic", val: "42", added: false },
+              { r: 8, label: "OR Suite 4 — Ambulatory (Added May)", val: "19", added: true },
+              { r: 9, label: "OR Suite 5 — Vascular (Added May)", val: "14", added: true },
+              { r: 10, label: "OR Suite 6 — Robotics (Added May)", val: "11", added: true },
+              { r: 11, label: "Monthly Numerator Total (C11)", val: "184 -> 228", footer: true }
+            ]
+          },
+          {
+            id: "flt_surg_02", cell: "E14", type: "REF_ERROR", confidence: 0.92, resolved: false,
+            title: "Severed Subsidiary Shift Log Link — Antibiotic Timing",
+            oldFormula: "=VLOOKUP(A14,'[May_Surgical_Floor_Log_v2.xlsx]Sheet1'!$A$2:$D$50,#REF!,FALSE)",
+            newFormula: "=VLOOKUP(A14,'[May_Surgical_Floor_Log_v2.xlsx]Sheet1'!$A$2:$D$50,4,FALSE)",
+            explanation: "Column index was corrupted to #REF! when shift log columns were reordered. Restored column index 4 (Prophylaxis Timestamp).",
+            rows: [
+              { r: 13, label: "Pre-Op Cefazolin <60m", val: "98.2%", added: false },
+              { r: 14, label: "Surgical Site Bundle (E14)", val: "#REF! -> 96.4%", footer: true }
+            ]
+          },
+          {
+            id: "flt_surg_03", cell: "E18", type: "BOUNDS_VIOLATION", confidence: 0.0, resolved: false, blocked: true,
+            title: "TJC Regulatory Bounds Violation — SSI Prevention Rate (134.0%)",
+            oldFormula: "=C18/D18", newFormula: "MANUAL REMEDIATION REQUIRED (Numerator 67 > Denominator 50)",
+            explanation: "Filter 5 blocked commit: rate evaluates to 134.0% (>100% ceiling) due to duplicate shift-log import in C18. Nurse Manager source correction required.",
+            rows: [
+              { r: 18, label: "SSI Bundle Compliance (E18)", val: "67 / 50 = 134.0% (BLOCKED)", footer: true }
+            ]
+          }
+        ],
+        digest: [
+          { metric: "SCIP-Inf-1 Prophylactic Antibiotic", prior: "96.1%", current: "96.4%", delta: "+0.3%", flag: "Normal" },
+          { metric: "Unplanned Return to OR (30-Day)", prior: "1.4%", current: "1.2%", delta: "-0.2%", flag: "Normal" },
+          { metric: "SSI Prevention Bundle", prior: "95.0%", current: "134.0% (Blocked)", delta: "+39.0%", flag: "Out of Bounds" }
+        ]
+      },
+      {
+        id: "ER", name: "Emergency Department (ER)", division: "Critical & Acute Care",
+        file: "ER_CY2026.xlsx", sha: "4d91e07b...91a4c8e2", status: "review", cleanCount: 4,
+        faults: [
+          {
+            id: "flt_er_01", cell: "C12", type: "RANGE_DRIFT", confidence: 0.95, resolved: false,
+            title: "Silent Range Drift — Sepsis 3-Hour Bundle Numerator",
+            oldFormula: "=SUM(C4:C9)", newFormula: "=SUM(C4:C11)",
+            explanation: "Fast-Track Pod B and Pediatric Triage rows (C10:C11) were omitted from the sepsis bundle total.",
+            rows: [
+              { r: 9, label: "Main ED Pod A", val: "64", added: false },
+              { r: 10, label: "Fast-Track Pod B (Added)", val: "21", added: true },
+              { r: 11, label: "Pediatric Triage (Added)", val: "12", added: true },
+              { r: 12, label: "Total Sepsis Compliant (C12)", val: "190 -> 223", footer: true }
+            ]
+          }
+        ],
+        digest: [
+          { metric: "SEP-1 Severe Sepsis Bundle", prior: "84.2%", current: "86.8%", delta: "+2.6%", flag: "Normal" },
+          { metric: "Median Door-to-Diagnostic Eval", prior: "18 min", current: "17 min", delta: "-1 min", flag: "Normal" }
+        ]
+      },
+      {
+        id: "ICU", name: "Intensive Care Unit (ICU)", division: "Critical & Acute Care",
+        file: "ICU_CY2026.xlsx", sha: "7c31b88a...10f9d441", status: "review", cleanCount: 5,
+        faults: [
+          {
+            id: "flt_icu_01", cell: "E9", type: "REF_ERROR", confidence: 0.91, resolved: false,
+            title: "Deleted Line-Day Denominator Reference (#REF!)",
+            oldFormula: "=C9/#REF!", newFormula: "=C9/D9",
+            explanation: "Reference to deleted temporary column F replaced with verified Central Line Days cell D9.",
+            rows: [
+              { r: 9, label: "CLABSI Standardized Rate (E9)", val: "#REF! -> 0.48 per 1,000 days", footer: true }
+            ]
+          }
+        ],
+        digest: [
+          { metric: "CLABSI Rate per 1,000 Line Days", prior: "0.52", current: "0.48", delta: "-0.04", flag: "Normal" },
+          { metric: "VAP Prevention Bundle", prior: "98.5%", current: "98.9%", delta: "+0.4%", flag: "Normal" }
+        ]
+      },
+      {
+        id: "TELEMETRY_PCU", name: "Telemetry / PCU", division: "Critical & Acute Care",
+        file: "Telemetry_PCU_CY2026.xlsx", sha: "9e12a44c...55b1e902", status: "review", cleanCount: 3,
+        faults: [
+          {
+            id: "flt_tel_01", cell: "C10", type: "RANGE_DRIFT", confidence: 0.94, resolved: false,
+            title: "Silent Range Drift — Fall Prevention Audit",
+            oldFormula: "=SUM(C3:C7)", newFormula: "=SUM(C3:C9)",
+            explanation: "Step-down beds 401–412 added in Rows 8–9 omitted from monthly numerator.",
+            rows: [
+              { r: 8, label: "West Wing Step-Down (Added)", val: "38", added: true },
+              { r: 9, label: "North Telemetry Pods (Added)", val: "29", added: true },
+              { r: 10, label: "Total Audits Completed (C10)", val: "140 -> 207", footer: true }
+            ]
+          }
+        ],
+        digest: [{ metric: "Assisted Fall Rate per 1,000 Days", prior: "1.8", current: "1.7", delta: "-0.1", flag: "Normal" }]
+      },
+      {
+        id: "RADIOLOGY", name: "Radiology & Imaging", division: "Ancillary Clinical",
+        file: "Radiology_CY2026.xlsx", sha: "2b88f10d...88a2c319", status: "review", cleanCount: 4,
+        faults: [
+          {
+            id: "flt_rad_01", cell: "E8", type: "DIV_ZERO", confidence: 0.89, resolved: false,
+            title: "Zero-Denominator Guard (#DIV/0!) — Pediatric CT Low-Dose",
+            oldFormula: "=C8/D8", newFormula: "=IF(D8=0,0,C8/D8)",
+            explanation: "Zero pediatric contrast scans occurred in Sub-Unit 3; wrapped ratio in zero-denominator guard.",
+            rows: [{ r: 8, label: "Pediatric Dose Compliance (E8)", val: "#DIV/0! -> 0.0% (N=0)", footer: true }]
+          }
+        ],
+        digest: [{ metric: "Critical Result Notification <30m", prior: "99.1%", current: "99.4%", delta: "+0.3%", flag: "Normal" }]
+      },
+      {
+        id: "PHARMACY", name: "Pharmacy Services", division: "Ancillary Clinical",
+        file: "Pharmacy_CY2026.xlsx", sha: "6f44d21e...33c7a108", status: "review", cleanCount: 4,
+        faults: [
+          {
+            id: "flt_phr_01", cell: "C7", type: "VALUE_ERROR", confidence: 0.90, resolved: false,
+            title: "Text Annotation in Numeric Range (#VALUE!)",
+            oldFormula: "=C5+C6", newFormula: "=SUM(C5:C6)",
+            explanation: "Cell C6 contained '14 (pending)' text string causing #VALUE!; SUM(C5:C6) safely aggregates numeric entries.",
+            rows: [{ r: 7, label: "High-Alert Med Double-Check (C7)", val: "#VALUE! -> 412", footer: true }]
+          }
+        ],
+        digest: [{ metric: "Vancomycin Trough Monitoring", prior: "94.8%", current: "95.2%", delta: "+0.4%", flag: "Normal" }]
+      },
+      {
+        id: "RISK_MANAGEMENT", name: "Risk Management", division: "Quality & Regulatory",
+        file: "Risk_Management_CY2026.xlsx", sha: "5a19c77f...72d1b504", status: "review", cleanCount: 3,
+        faults: [
+          {
+            id: "flt_rsk_01", cell: "D11", type: "BROKEN_PATH", confidence: 0.88, resolved: false,
+            title: "Hard-Coded Local Drive Path (S:\Finance\FY26\...)",
+            oldFormula: "='S:\Finance\FY26\[Patient_Days.xlsx]FY26'!$D$14",
+            newFormula: "='[Finance_Official_Patient_Days_FY.xlsx]FY2026'!$D$14",
+            explanation: "Remapped broken S: network drive reference to canonical shared scorecard feed.",
+            rows: [{ r: 11, label: "AHCA Code 15 Event Rate (D11)", val: "#REF! -> 0.12", footer: true }]
+          }
+        ],
+        digest: [{ metric: "AHCA Adverse Incident Reporting <15d", prior: "100.0%", current: "100.0%", flag: "Normal", delta: "0.0%" }]
+      },
+      { id: "MED_SURG", name: "Medical-Surgical Unit", division: "Critical & Acute Care", file: "Med_Surg_CY2026.xlsx", sha: "1c82...90a1", status: "signed", cleanCount: 6, faults: [], digest: [{ metric: "Catheter-Associated UTI (CAUTI)", prior: "0.61", current: "0.58", delta: "-0.03", flag: "Normal" }] },
+      { id: "CARDIAC_SERVICES", name: "Cardiac Services", division: "Surgical & Procedural", file: "Cardiac_Services_CY2026.xlsx", sha: "8d41...31f2", status: "clean", cleanCount: 5, faults: [], digest: [{ metric: "Door-to-Balloon <90 Min", prior: "97.4%", current: "98.1%", delta: "+0.7%", flag: "Normal" }] },
+      { id: "INFECTION_CONTROL", name: "Infection Control", division: "Quality & Regulatory", file: "Infection_Control_CY2026.xlsx", sha: "3e77...62b9", status: "clean", cleanCount: 6, faults: [], digest: [{ metric: "Hand Hygiene Composite", prior: "93.2%", current: "94.0%", delta: "+0.8%", flag: "Normal" }] },
+      { id: "PSYCHIATRIC_UNIT", name: "Psychiatric Unit", division: "Critical & Acute Care", file: "Psychiatric_Unit_CY2026.xlsx", sha: "9a10...44e8", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "HBIPS-2 Restraint Hours", prior: "0.31", current: "0.28", delta: "-0.03", flag: "Normal" }] },
+      { id: "REHAB", name: "Rehabilitation Services", division: "Ancillary Clinical", file: "Rehab_CY2026.xlsx", sha: "4b29...77c3", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "Functional Gain Discharge Score", prior: "88.5%", current: "89.1%", delta: "+0.6%", flag: "Normal" }] },
+      { id: "RESPIRATORY", name: "Respiratory Therapy", division: "Ancillary Clinical", file: "Respiratory_CY2026.xlsx", sha: "6c55...12d4", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "Spontaneous Breathing Trial", prior: "95.0%", current: "95.6%", delta: "+0.6%", flag: "Normal" }] },
+      { id: "FOOD_NUTRITION", name: "Food & Nutrition", division: "Support Operations", file: "Food_Nutrition_CY2026.xlsx", sha: "2d94...81a7", status: "clean", cleanCount: 3, faults: [], digest: [{ metric: "Malnutrition Screening <24h", prior: "96.8%", current: "97.2%", delta: "+0.4%", flag: "Normal" }] },
+      { id: "LAB_SERVICES", name: "Laboratory Services", division: "Ancillary Clinical", file: "Lab_Services_CY2026.xlsx", sha: "7e13...59f0", status: "clean", cleanCount: 5, faults: [], digest: [{ metric: "Troponin Turnaround <45m", prior: "94.5%", current: "95.1%", delta: "+0.6%", flag: "Normal" }] },
+      { id: "HIM", name: "Health Info Management (HIM)", division: "Quality & Regulatory", file: "HIM_CY2026.xlsx", sha: "5f68...23c1", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "Delinquent Medical Records", prior: "2.1%", current: "1.9%", delta: "-0.2%", flag: "Normal" }] },
+      { id: "FACILITIES", name: "Facilities & Life Safety", division: "Support Operations", file: "Facilities_CY2026.xlsx", sha: "0a37...64b5", status: "clean", cleanCount: 4, faults: [], digest: [{ metric: "Environment of Care Rounds", prior: "100.0%", current: "100.0%", delta: "0.0%", flag: "Normal" }] },
+      { id: "EMERGENCY_MGMT", name: "Emergency Management", division: "Support Operations", file: "Emergency_Management_CY2026.xlsx", sha: "8b92...19e6", status: "clean", cleanCount: 3, faults: [], digest: [{ metric: "HVA & Drill Compliance", prior: "100.0%", current: "100.0%", delta: "0.0%", flag: "Normal" }] }
     ];
 
-    function notify(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      clearTimeout(window._tt);
-      window._tt = setTimeout(() => { t.style.display = "none"; }, 4200);
+    const LEDGER = [
+      { ts: "2026-06-04 14:12:09", actor: "assoc_01 (Quality Associate)", dept: "MED_SURG", action: "WORKBOOK_SIGNED_OFF", note: "Digest verified; all 6 indicators within TJC bounds.", hash: "9f84c1a2e7b3...4410" },
+      { ts: "2026-06-04 13:58:41", actor: "system (CQ-ARP Filter 5)", dept: "SURGICAL_SERVICES", action: "BOUNDS_VIOLATION_BLOCKED", note: "Cell E18 evaluated to 134.0% (>100% ceiling). Commit blocked.", hash: "3c19d8b7a5e2...8921" },
+      { ts: "2026-06-04 13:58:40", actor: "system (CQ-ARP Filter 4)", dept: "SURGICAL_SERVICES", action: "PATCH_PROPOSED", note: "Cell C11 RANGE_DRIFT -> =SUM(C3:C10) (Confidence: 0.96).", hash: "7a02e4f1c9d6...5534" },
+      { ts: "2026-06-04 13:58:39", actor: "mgr_surgical (Nurse Manager)", dept: "SURGICAL_SERVICES", action: "WORKBOOK_INGESTED", note: "Macros stripped; SHA-256 checksum recorded.", hash: "a8f5c2d3b4c3...d2e1" }
+    ];
+
+    let selectedDeptId = "SURGICAL_SERVICES";
+    let currentFilter = "all";
+    let digestAcknowledged = {};
+
+    function showAlert(msg, isErr = false) {
+      const el = document.getElementById("globalAlert");
+      el.textContent = msg;
+      el.className = "alert-toast show " + (isErr ? "alert-err" : "alert-ok");
+      setTimeout(() => { el.classList.remove("show"); }, 5000);
     }
 
-    function currentRole() {
-      return document.getElementById("roleSelect").value;
-    }
+    function switchRole() {
+      const role = document.getElementById("roleSelect").value;
+      const pill = document.getElementById("rolePill");
+      const desc = document.getElementById("roleDesc");
 
-    function addAudit(event, detail) {
-      const id = "aud_" + Math.random().toString(16).slice(2, 10);
-      const fakeSha = Array.from({length: 64}, () => Math.floor(Math.random()*16).toString(16)).join("");
-      auditLog.unshift({
-        audit_id: id,
-        event,
-        actor: currentRole(),
-        detail,
-        hash: fakeSha
-      });
-      renderAudit();
-      return id;
+      if (role === "mgr") {
+        pill.textContent = "Department Nurse Manager";
+        desc.textContent = "Unit-scoped portal (SURGICAL_SERVICES): upload workbooks, inspect validation warnings, and remediate source counts. Cross-unit sign-off restricted.";
+        selectedDeptId = "SURGICAL_SERVICES";
+        switchTab("triage");
+      } else if (role === "dir") {
+        pill.textContent = "Director of Clinical Quality";
+        desc.textContent = "Executive oversight & Day-5 exception authority: review accreditation roll-ups, inspect SHA-256 provenance, and authorize close publication.";
+        switchTab("scorecard");
+      } else {
+        pill.textContent = "Quality Associate";
+        desc.textContent = "Cross-unit triage authority: review formula diffs, verify Metric Health Digests, and sign off all 18 departmental workbooks.";
+      }
+      renderDeptList();
+      renderDetail();
     }
 
     function switchTab(tab) {
-      ["upload", "hitl", "scorecard"].forEach(t => {
-        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
-        document.getElementById("panel-" + t).classList.toggle("active", t === tab);
+      ["triage", "scorecard", "ledger"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("tab-" + t).classList.toggle("active", t === tab);
       });
-      if (tab === "hitl") renderFaults();
       if (tab === "scorecard") renderScorecard();
+      if (tab === "ledger") renderLedger();
     }
 
-    function runIngestion() {
-      const key = document.getElementById("deptSelect").value;
-      const customFile = document.getElementById("filePicker").files[0];
-      state = JSON.parse(JSON.stringify(SCENARIOS[key]));
-      if (customFile) state.filename = customFile.name;
-      digestViewed = false;
-      workbookStatus = "IN_REVIEW";
-
-      document.getElementById("kpiUploadId").textContent = state.upload_id;
-      document.getElementById("kpiFaultCount").textContent = state.faults.length;
-      document.getElementById("digestBox").innerHTML = "";
-
-      const summary = {
-        status: "202 Accepted -> IN_REVIEW",
-        upload_id: state.upload_id,
-        department_id: state.department_id,
-        filename: state.filename,
-        sha256_checksum: state.file_sha256,
-        filter_2_3_5_faults_isolated: state.faults.length,
-        filter_5_auto_validated_clean_metrics: state.clean_metrics.length
-      };
-      document.getElementById("uploadOutput").textContent = JSON.stringify(summary, null, 2);
-      addAudit("WORKBOOK_INGESTED", `Ingested ${state.filename} (${state.faults.length} faults isolated)`);
-      notify(`Ingested ${state.filename}: ${state.faults.length} fault(s) isolated.`);
+    function filterDepts(mode, btn) {
+      currentFilter = mode;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderDeptList();
     }
 
-    function renderFaults() {
-      const box = document.getElementById("faultList");
-      if (state.faults.length === 0) {
-        box.innerHTML = `<div class="fault-card verified"><strong>Zero formula faults detected in ${state.filename}!</strong><br>Click <em>1. View Metric Health Digest</em> and <em>2. Batch Sign-Off Clean Metrics</em> above to verify all ${state.clean_metrics.length} clean metrics.</div>`;
+    function renderDeptList() {
+      const role = document.getElementById("roleSelect").value;
+      const list = document.getElementById("deptList");
+      list.innerHTML = "";
+
+      DEPARTMENTS.forEach(d => {
+        const needsReview = d.status === "review" || d.status === "blocked";
+        if (currentFilter === "attention" && !needsReview) return;
+        if (currentFilter === "clean" && needsReview) return;
+
+        const isLockedForMgr = (role === "mgr" && d.id !== "SURGICAL_SERVICES");
+        const div = document.createElement("div");
+        div.className = "dept-item" + (d.id === selectedDeptId ? " selected" : "") + (isLockedForMgr ? " locked" : "");
+        div.onclick = () => {
+          if (isLockedForMgr) {
+            showAlert("RBAC Policy (HTTP 403): Department Nurse Managers may only access their assigned clinical unit (SURGICAL_SERVICES).", true);
+            return;
+          }
+          selectedDeptId = d.id;
+          renderDeptList();
+          renderDetail();
+        };
+
+        let badgeHtml = `<span class="status-pill st-clean">Verified Clean</span>`;
+        if (d.status === "signed") badgeHtml = `<span class="status-pill st-signed">Signed Off</span>`;
+        if (d.status === "review") badgeHtml = `<span class="status-pill st-review">${d.faults.filter(f=>!f.resolved).length} Patch Needed</span>`;
+        if (d.status === "blocked") badgeHtml = `<span class="status-pill st-blocked">Bounds Blocked</span>`;
+
+        div.innerHTML = `
+          <div>
+            <div class="dept-name">${d.name}</div>
+            <div class="dept-meta">${d.division} &bull; ${d.file}</div>
+          </div>
+          ${badgeHtml}
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function renderDetail() {
+      const dept = DEPARTMENTS.find(d => d.id === selectedDeptId);
+      const role = document.getElementById("roleSelect").value;
+      document.getElementById("detailTitle").textContent = `${dept.name} (${dept.id})`;
+
+      const openFaults = dept.faults.filter(f => !f.resolved);
+      const blockedFaults = openFaults.filter(f => f.blocked);
+      const body = document.getElementById("detailBody");
+
+      let html = `
+        <div class="receipt-banner">
+          <div>
+            <div style="font-size:13px; font-weight:700;">Intake File: ${dept.file}</div>
+            <div style="font-size:12px; color:var(--muted);">Filter 1 Macro Check: Passed (0 VBA macros) &bull; Division: ${dept.division}</div>
+          </div>
+          <div class="hash-badge">SHA-256: ${dept.sha}</div>
+        </div>
+
+        <div class="summary-trio">
+          <div class="trio-box">
+            <h4>Auto-Validated Metrics</h4>
+            <div class="num" style="color:var(--green);">${dept.cleanCount}</div>
+          </div>
+          <div class="trio-box">
+            <h4>Pending Formula Patches</h4>
+            <div class="num" style="color:var(--amber);">${openFaults.filter(f=>!f.blocked).length}</div>
+          </div>
+          <div class="trio-box">
+            <h4>Guardrail Blocks (Filter 5)</h4>
+            <div class="num" style="color:var(--red);">${blockedFaults.length}</div>
+          </div>
+        </div>
+      `;
+
+      if (openFaults.length > 0) {
+        html += `<h3 style="font-size:14px; margin-bottom:10px; color:var(--navy);">Isolated Formula &amp; Guardrail Exceptions</h3>`;
+        openFaults.forEach(f => {
+          const rowsHtml = f.rows.map(r => `
+            <tr class="${r.added ? 'row-added' : ''} ${r.footer ? 'row-footer' : ''}">
+              <td>Row ${r.r}</td>
+              <td>${r.label}</td>
+              <td><strong>${r.val}</strong></td>
+            </tr>
+          `).join("");
+
+          const actionControls = f.blocked
+            ? `<button class="btn btn-danger" onclick="showAlert('Filter 5 Hard Guardrail: 134.0% violates TJC 0%–100% bounds. Nurse Manager must upload corrected numerator workbook.', true)">Commit Blocked (Out of Bounds)</button>`
+            : `<button class="btn btn-success" onclick="approvePatch('${dept.id}', '${f.id}')">Approve &amp; Apply Patch (C=${f.confidence.toFixed(2)})</button>`;
+
+          html += `
+            <div class="fault-card">
+              <div class="fault-head">
+                <div>
+                  <span class="status-pill ${f.blocked ? 'st-blocked' : 'st-review'}" style="margin-right:8px;">${f.type}</span>
+                  <strong style="font-size:13px;">Cell ${f.cell}: ${f.title}</strong>
+                </div>
+                <span style="font-size:12px; color:var(--muted);">${f.blocked ? 'Filter 5 Block' : 'Confidence: ' + (f.confidence*100).toFixed(0) + '%'}</span>
+              </div>
+              <div class="fault-grid">
+                <div>
+                  <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">WORKBOOK CONTEXT (${dept.file})</div>
+                  <table class="mini-sheet">
+                    <thead><tr><th>Cell</th><th>Clinical Line Item</th><th>Value</th></tr></thead>
+                    <tbody>${rowsHtml}</tbody>
+                  </table>
+                </div>
+                <div>
+                  <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">PROPOSED FORMULA RECONCILIATION</div>
+                  <div class="diff-box">
+                    <span class="diff-old">- ${f.oldFormula}</span>
+                    <span class="diff-new">+ ${f.newFormula}</span>
+                  </div>
+                  <p style="font-size:12px; color:var(--text); margin-bottom:10px;">${f.explanation}</p>
+                  ${actionControls}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      // Mandatory Metric Health Digest & Sign-Off Gate
+      const digestRows = dept.digest.map(m => `
+        <tr>
+          <td><strong>${m.metric}</strong></td>
+          <td>${m.prior}</td>
+          <td>${m.current}</td>
+          <td>${m.delta}</td>
+          <td><span class="status-pill ${m.flag === 'Normal' ? 'st-clean' : 'st-blocked'}">${m.flag}</span></td>
+        </tr>
+      `).join("");
+
+      const isAck = !!digestAcknowledged[dept.id];
+      const canSign = (role !== "mgr") && openFaults.length === 0 && isAck && dept.status !== "signed";
+
+      html += `
+        <div class="digest-box ${openFaults.length > 0 ? 'warning' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-size:13px; color:var(--navy);">Mandatory Metric Health Digest (Prior Month vs. May 2026)</strong>
+            <span style="font-size:11px; color:var(--muted);">Digest Gate: ${isAck ? 'DIGEST_VIEWED Verified' : 'Awaiting Review'}</span>
+          </div>
+          <table class="data-table" style="background:#fff; border-radius:8px; overflow:hidden; margin-bottom:12px;">
+            <thead>
+              <tr><th>Clinical Quality Indicator</th><th>Apr 2026</th><th>May 2026</th><th>MoM Delta</th><th>Bounds Check</th></tr>
+            </thead>
+            <tbody>${digestRows}</tbody>
+          </table>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <label style="font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" ${isAck ? 'checked' : ''} onchange="toggleDigest('${dept.id}', this.checked)" />
+              I have inspected the Metric Health Digest and verified numerator/denominator alignment.
+            </label>
+            <button class="btn btn-success" ${canSign ? '' : 'disabled'} onclick="signOffUnit('${dept.id}')">
+              ${dept.status === 'signed' ? 'Unit Signed Off ✓' : 'Sign Off Unit for Executive Scorecard'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      body.innerHTML = html;
+    }
+
+    function toggleDigest(deptId, checked) {
+      digestAcknowledged[deptId] = checked;
+      if (checked) {
+        addLedger("assoc_01 (Quality Associate)", deptId, "DIGEST_VIEWED", "Metric Health Digest SHA-256 hash acknowledged.");
+      }
+      renderDetail();
+    }
+
+    function approvePatch(deptId, faultId) {
+      const role = document.getElementById("roleSelect").value;
+      if (role === "mgr") {
+        showAlert("RBAC Policy (HTTP 403): Nurse Managers cannot adjudicate AI formula patches. Switch to Quality Associate.", true);
         return;
       }
+      const dept = DEPARTMENTS.find(d => d.id === deptId);
+      const fault = dept.faults.find(f => f.id === faultId);
+      fault.resolved = true;
+      dept.cleanCount += 1;
 
-      box.innerHTML = state.faults.map((f, idx) => {
-        const verified = f.status === "Associate-Verified";
-        const badgeClass = verified ? "badge-green" : f.proposed_formula ? "badge-blue" : "badge-amber";
-        return `
-          <div class="fault-card ${verified ? "verified" : ""}">
-            <div class="fault-header">
-              <div>
-                <strong>${f.coord}</strong>
-                <span class="badge badge-red" style="margin-left:6px;">${f.fault_type}</span>
-                <span class="badge ${badgeClass}" style="margin-left:4px;">${f.status}</span>
-              </div>
-              <div>
-                ${f.confidence !== null ? `<span class="badge badge-blue">Confidence Score C = ${f.confidence.toFixed(2)}</span>` : `<span class="badge badge-amber">AI Patch Suppressed</span>`}
-              </div>
-            </div>
-
-            <div class="diff-compare">
-              <div class="diff-pane old"><span>Original Corrupted Syntax</span>${f.corrupted_formula}</div>
-              <div class="diff-pane new"><span>Candidate Repaired Syntax</span>${f.proposed_formula || "Suppressed by Filter 3 / 4 / 5 Guardrail"}</div>
-            </div>
-
-            <p style="font-size:13px; color:var(--slate-600); margin:6px 0;">${f.rationale}</p>
-
-            <div class="action-bar">
-              <input id="ovr_${idx}" placeholder="Override formula (e.g. =SUM(C3:C10))" style="width:230px; font-family:monospace;" />
-              <input id="rat_${idx}" value="Verified against floor observation log." style="width:240px;" />
-              ${f.proposed_formula ? `<button class="btn btn-success" onclick="adjudicate(${idx}, 'ACCEPT')">Accept AI Patch</button>` : ""}
-              <button class="btn btn-primary" onclick="adjudicate(${idx}, 'OVERRIDE')">Commit Override</button>
-              <button class="btn btn-outline" onclick="adjudicate(${idx}, 'REJECT_PATCH')">Reject Patch</button>
-            </div>
-          </div>
-        `;
-      }).join("");
+      if (dept.faults.every(f => f.resolved)) {
+        dept.status = "clean";
+      }
+      addLedger("assoc_01 (Quality Associate)", deptId, "PATCH_APPROVED", `Approved ${fault.cell} (${fault.newFormula}) with confidence ${fault.confidence}.`);
+      showAlert(`Applied verified formula patch to ${dept.name} cell ${fault.cell}.`);
+      updateKpis();
+      renderDeptList();
+      renderDetail();
     }
 
-    function adjudicate(idx, action) {
-      if (currentRole() !== "Quality_Associate") {
-        return notify("HTTP 403 Forbidden (NFR-06): Only Quality_Associate can adjudicate faults.");
-      }
-      const f = state.faults[idx];
-      const ovr = document.getElementById("ovr_" + idx).value.trim();
-      const rat = document.getElementById("rat_" + idx).value.trim();
-      if (!rat) return notify("HTTP 400: Audit rationale is required.");
-
-      if (action === "REJECT_PATCH") {
-        f.proposed_formula = null;
-        f.status = "Manual-Triage-Required";
-        const aud = addAudit("PATCH_REJECTED", `${f.coord} (${f.fault_id}): ${rat}`);
-        notify(`Patch rejected -> Manual-Triage-Required (Audit: ${aud})`);
-      } else if (action === "ACCEPT") {
-        f.status = "Associate-Verified";
-        const aud = addAudit("FAULT_ACCEPT", `${f.coord} verified as ${f.proposed_formula} (${rat})`);
-        notify(`Accepted patch -> Associate-Verified (Audit: ${aud})`);
-      } else if (action === "OVERRIDE") {
-        if (!ovr || !ovr.startsWith("=")) {
-          return notify("HTTP 422: Enter a valid Excel formula starting with '=' (e.g., =SUM(C3:C10)).");
-        }
-        f.proposed_formula = ovr;
-        f.status = "Associate-Verified";
-        f.evaluated_value = "96.0%";
-        const aud = addAudit("FAULT_OVERRIDE", `${f.coord} overridden to ${ovr} (${rat})`);
-        notify(`Manual override committed -> Associate-Verified (Audit: ${aud})`);
-      }
-      renderFaults();
+    function signOffUnit(deptId) {
+      const dept = DEPARTMENTS.find(d => d.id === deptId);
+      dept.status = "signed";
+      addLedger("assoc_01 (Quality Associate)", deptId, "WORKBOOK_SIGNED_OFF", "All indicators validated within regulatory bounds; promoted to Executive Scorecard.");
+      showAlert(`${dept.name} signed off and promoted to the May 2026 Executive Scorecard.`);
+      updateKpis();
+      renderDeptList();
+      renderDetail();
     }
 
-    function viewHealthDigest() {
-      if (currentRole() !== "Quality_Associate") {
-        return notify("HTTP 403 Forbidden: Quality_Associate role required.");
-      }
-      digestViewed = true;
-      const digest = {
-        event: "DIGEST_VIEWED",
-        upload_id: state.upload_id,
-        digest_sha256: "d41d8cd98f00b204e9800998ecf8427e94a0123456789abcdef0123456789abc",
-        total_clean_metrics: state.clean_metrics.length,
-        metrics_summary: state.clean_metrics
-      };
-      document.getElementById("digestBox").innerHTML = `<pre class="console">${JSON.stringify(digest, null, 2)}</pre>`;
-      addAudit("DIGEST_VIEWED", `Inspected Metric Health Digest for ${state.upload_id}`);
-      notify("Metric Health Digest viewed. You may now sign off once faults are resolved.");
+    function rerunPipeline() {
+      const dept = DEPARTMENTS.find(d => d.id === selectedDeptId);
+      showAlert(`CQ-ARP Filters 1–5 executed on ${dept.file}: ${dept.cleanCount} clean metrics, ${dept.faults.filter(f=>!f.resolved).length} open exceptions.`);
     }
 
-    function batchSignOff() {
-      if (currentRole() !== "Quality_Associate") {
-        return notify("HTTP 403 Forbidden: Quality_Associate role required.");
+    function simulateLocalUpload(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const dept = DEPARTMENTS.find(d => d.id === selectedDeptId);
+      dept.file = file.name;
+      if (dept.id === "SURGICAL_SERVICES") {
+        dept.faults.forEach(f => { f.resolved = false; f.blocked = false; });
+        dept.status = "clean";
+        dept.digest[2].current = "96.0%";
+        dept.digest[2].delta = "+1.0%";
+        dept.digest[2].flag = "Normal";
       }
-      if (!digestViewed) {
-        return notify("HTTP 400 Blocked (NFR-03): Click '1. View Metric Health Digest' before batch sign-off.");
-      }
-      const openFaults = state.faults.filter(f => f.status !== "Associate-Verified").length;
-      if (openFaults > 0) {
-        return notify(`HTTP 400 Blocked: ${openFaults} unresolved fault(s) remain in the review queue.`);
-      }
-      state.clean_metrics.forEach(m => m.state = "Associate-Verified");
-      workbookStatus = "COMPLETED";
-      const aud = addAudit("WORKBOOK_BATCH_SIGNOFF", `Signed off all metrics for ${state.upload_id} -> COMPLETED`);
-      notify(`Workbook COMPLETED! All metrics Associate-Verified (Audit: ${aud}).`);
-    }
-
-    function rejectWorkbook() {
-      if (currentRole() !== "Quality_Associate") {
-        return notify("HTTP 403 Forbidden: Quality_Associate role required.");
-      }
-      workbookStatus = "REJECTED";
-      state.faults.forEach(f => f.status = "Submission-Rejected");
-      state.clean_metrics.forEach(m => m.state = "Submission-Rejected");
-      const aud = addAudit("WORKBOOK_REJECTED", `Rejected ${state.upload_id} back to Department Nurse Manager`);
-      renderFaults();
-      notify(`Workbook REJECTED and escalated to Manager (Audit: ${aud}).`);
-    }
-
-    function publishScorecard() {
-      if (currentRole() !== "Quality_Associate") {
-        return notify("HTTP 403 Forbidden: Only Quality_Associate can publish scorecards.");
-      }
-      const verifiedClean = state.clean_metrics.filter(m => m.state === "Associate-Verified");
-      const verifiedRepaired = state.faults.filter(f => f.status === "Associate-Verified").map(f => ({
-        metric_id: f.fault_id.toUpperCase(),
-        indicator: `Repaired Cell (${f.coord})`,
-        formula: f.proposed_formula,
-        value: f.evaluated_value,
-        state: f.status
-      }));
-      const allVerified = [...verifiedClean, ...verifiedRepaired];
-      if (allVerified.length === 0) {
-        return notify("HTTP 400 Blocked (NFR-07): Zero Associate-Verified metrics ready to publish.");
-      }
-      publishedMetrics = allVerified.map(m => ({
-        department: state.department_id,
-        ...m,
-        source_sha256: state.file_sha256
-      }));
-      const aud = addAudit("SCORECARD_PUBLISHED", `Published ${publishedMetrics.length} Associate-Verified metrics for 2026-05`);
-      renderScorecard();
-      notify(`Executive Scorecard Published (${publishedMetrics.length} verified metrics, Audit: ${aud}).`);
+      addLedger("mgr_surgical (Nurse Manager)", dept.id, "WORKBOOK_UPLOADED", `Uploaded corrected file ${file.name}; Filter 5 bounds check passed.`);
+      showAlert(`Ingested ${file.name}: Filter 1–5 validation passed with 0 out-of-bounds violations.`);
+      updateKpis();
+      renderDeptList();
+      renderDetail();
     }
 
     function renderScorecard() {
-      const out = document.getElementById("scorecardOutput");
-      if (publishedMetrics.length === 0) {
-        out.innerHTML = `<p style="color:var(--slate-600); font-size:13px;">No metrics published yet. Complete Step 2 (verify faults + sign off digest), then click <strong>Publish Verified Metrics</strong>.</p>`;
+      const tbody = document.getElementById("scorecardTableBody");
+      const surg = DEPARTMENTS.find(d => d.id === "SURGICAL_SERVICES");
+      const surgBlocked = surg.status === "blocked";
+
+      const rows = [
+        { body: "The Joint Commission", measure: "SCIP-Inf-1: Surgical Site Infection Prevention", src: "Surgical_Services_CY2026.xlsx (E18)", rate: surgBlocked ? "134.0% (BLOCKED)" : "96.0%", target: "≥ 95.0%", state: surgBlocked ? "st-blocked" : "st-signed", label: surgBlocked ? "Blocked (Filter 5)" : "Verified", sha: "a8f5c2d3...d2e1f" },
+        { body: "CMS Core Measures", measure: "SEP-1: Severe Sepsis 3-Hour Bundle", src: "ER_CY2026.xlsx (E12)", rate: "86.8%", target: "≥ 85.0%", state: "st-clean", label: "Ready for Close", sha: "4d91e07b...c8e2" },
+        { body: "The Joint Commission", measure: "CLABSI Rate per 1,000 Central Line Days", src: "ICU_CY2026.xlsx + Infection_Control_Patient_Days_CY2026.xlsx", rate: "0.48", target: "≤ 0.60", state: "st-clean", label: "FY/CY Reconciled", sha: "7c31b88a...d441" },
+        { body: "Florida AHCA / DOH", measure: "Code 15 Adverse Incident Reporting (<15 Days)", src: "Risk_Management_CY2026.xlsx + Finance_Official_Patient_Days_FY.xlsx", rate: "100.0%", target: "100.0%", state: "st-clean", label: "Ready for Close", sha: "5a19c77f...b504" },
+        { body: "Hospital Operational KPI", measure: "Composite Hospital Hand Hygiene Adherence", src: "Hand_Hygiene_Compliance_CY2026.xlsx", rate: "94.0%", target: "≥ 92.0%", state: "st-signed", label: "Signed Off", sha: "3e77c901...62b9" }
+      ];
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.body}</strong></td>
+          <td>${r.measure}</td>
+          <td style="font-size:12px; color:var(--muted);">${r.src}</td>
+          <td><strong>${r.rate}</strong></td>
+          <td>${r.target}</td>
+          <td><span class="status-pill ${r.state}">${r.label}</span></td>
+          <td><span class="hash-badge">${r.sha}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    function publishScorecard() {
+      const role = document.getElementById("roleSelect").value;
+      const override = document.getElementById("day5OverrideChk").checked;
+      const surgBlocked = DEPARTMENTS.find(d => d.id === "SURGICAL_SERVICES").status === "blocked";
+
+      if (role !== "dir") {
+        showAlert("RBAC Policy (HTTP 403): Only the Director of Clinical Quality may publish the Executive Scorecard.", true);
         return;
       }
-      out.innerHTML = `
-        <table>
-          <thead><tr><th>Department</th><th>Indicator</th><th>Verified Formula</th><th>Rate</th><th>Governance State</th><th>Source File SHA-256</th></tr></thead>
-          <tbody>
-            ${publishedMetrics.map(m => `
-              <tr>
-                <td><strong>${m.department}</strong></td>
-                <td>${m.indicator}</td>
-                <td><code>${m.formula}</code></td>
-                <td><strong>${m.value}</strong></td>
-                <td><span class="badge badge-green">${m.state}</span></td>
-                <td><code>${m.source_sha256.slice(0, 14)}...</code></td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
+      if (surgBlocked && !override) {
+        showAlert("Publication Blocked: Surgical Services has an unresolved Filter 5 bounds violation (134.0%). Remediate or check Day-5 Director Exception Override.", true);
+        return;
+      }
+      addLedger("dir_quality (Director of Clinical Quality)", "ALL_UNITS", "SCORECARD_PUBLISHED", override ? "Published with Day-5 Director Exception Token." : "All 18 units verified clean and published.");
+      showAlert("Executive Accreditation Scorecard published to hospital leadership with immutable SHA-256 provenance.");
     }
 
-    function renderAudit() {
-      document.getElementById("auditTable").innerHTML = `
-        <table>
-          <thead><tr><th>Audit ID</th><th>Event Type</th><th>Actor / Role</th><th>Details</th><th>SHA-256 Entry Hash</th></tr></thead>
-          <tbody>
-            ${auditLog.map(a => `
-              <tr>
-                <td><code>${a.audit_id}</code></td>
-                <td><strong>${a.event}</strong></td>
-                <td>${a.actor}</td>
-                <td>${a.detail}</td>
-                <td><code>${a.hash.slice(0, 16)}...</code></td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
+    function renderLedger() {
+      const tbody = document.getElementById("ledgerTableBody");
+      tbody.innerHTML = LEDGER.map(l => `
+        <tr>
+          <td style="font-size:12px;">${l.ts}</td>
+          <td><strong>${l.actor}</strong></td>
+          <td>${l.dept}</td>
+          <td><span class="status-pill st-signed">${l.action}</span></td>
+          <td style="font-size:12px;">${l.note}</td>
+          <td><span class="hash-badge">${l.hash}</span></td>
+        </tr>
+      `).join("");
     }
 
-    // Initialize default view on open
-    document.getElementById("uploadOutput").textContent = JSON.stringify({
-      status: "READY (Pre-loaded SURGICAL_SERVICES_2026_05.xlsx)",
-      upload_id: state.upload_id,
-      department_id: state.department_id,
-      sha256_checksum: state.file_sha256,
-      faults_isolated: state.faults.length,
-      clean_metrics_auto_validated: state.clean_metrics.length
-    }, null, 2);
-    renderAudit();
+    function addLedger(actor, dept, action, note) {
+      const randHash = Math.random().toString(16).substring(2, 10) + "..." + Math.random().toString(16).substring(2, 6);
+      LEDGER.unshift({
+        ts: new Date().toISOString().replace("T", " ").substring(0, 19),
+        actor, dept, action, note, hash: randHash
+      });
+      document.getElementById("kpiLedger").textContent = LEDGER.length + 40;
+    }
+
+    function updateKpis() {
+      const ready = DEPARTMENTS.filter(d => d.status === "clean" || d.status === "signed").length;
+      const signed = DEPARTMENTS.filter(d => d.status === "signed").length;
+      const openPatches = DEPARTMENTS.reduce((acc, d) => acc + d.faults.filter(f => !f.resolved && !f.blocked).length, 0);
+      const blocked = DEPARTMENTS.reduce((acc, d) => acc + d.faults.filter(f => !f.resolved && f.blocked).length, 0);
+
+      document.getElementById("kpiReady").textContent = `${ready} / 18`;
+      document.getElementById("kpiPatches").textContent = openPatches;
+      document.getElementById("kpiBlocked").textContent = blocked;
+      document.getElementById("badgeTriage").textContent = openPatches + blocked;
+    }
+
+    // Initial render
+    renderDeptList();
+    renderDetail();
   </script>
 </body>
 </html>
