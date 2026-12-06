@@ -1573,8 +1573,7 @@
         "Facility: Florida Acute-Care Hospital | Frameworks: TJC, CMS, Florida AHCA/DOH",
         "========================================================================",
         ...LEDGER.map(l => `[${l.ts} UTC] ${l.actor} | ${l.dept} | ${l.action} | ${l.note} | SHA-256: ${l.hash}`)
-      ].join("
-");
+      ].join("\\n");
       const blob = new Blob([lines], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
