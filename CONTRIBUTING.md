@@ -1,11 +1,11 @@
 # Contributing to QualiTrack-AI & CQ-ARP
 
-Thank you for contributing to **QualiTrack-AI**! Please adhere to the project's engineering and clinical governance boundaries when submitting changes[cite: 5]:
+Thank you for contributing to **QualiTrack-AI**! Please adhere to the project's engineering and clinical governance boundaries when submitting changes:
 
 ## Development & Architectural Guardrails
-1. **Zero-PHI Egress:** Never pass raw patient counts, medical record numbers, or free-text clinical notes into `RepairAgent` prompts or external model endpoints[cite: 5].
-2. **Deterministic Math Only:** All compliance rate calculations (`0% <= rate <= 100%`) and AST sandbox evaluations must run deterministically in Python (`Filter 5`), never delegated to an LLM[cite: 5].
-3. **Human-in-the-Loop Authority:** Only `HITLController` may transition metrics to `Associate-Verified` or write to the `AuditLedger`[cite: 5].
+1. **Zero-PHI Egress:** Never pass raw patient counts, medical record numbers, or free-text clinical notes into `RepairAgent` prompts or external model endpoints.
+2. **Deterministic Math Only:** All compliance rate calculations (`0% <= rate <= 100%`) and AST sandbox evaluations must run deterministically in Python (`Filter 5`), never delegated to an LLM.
+3. **Human-in-the-Loop Authority:** Only `HITLController` may transition metrics to `Associate-Verified` or write to the `AuditLedger`.
 
 ## Submitting Changes
 1. Fork the repository and create a feature branch (`git checkout -b feature/your-feature`).
