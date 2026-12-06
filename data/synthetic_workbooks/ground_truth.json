@@ -1,0 +1,293 @@
+{
+  "total_workbooks": 17,
+  "total_faults": 40,
+  "workbooks": [
+    {
+      "department_id": "SURGICAL_SERVICES",
+      "file": "data/synthetic_workbooks/SURGICAL_SERVICES_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "F11",
+          "type": "REF_ERROR",
+          "ground_truth": "=SUM(F3:F10)"
+        },
+        {
+          "cell": "E12",
+          "type": "BOUNDS_VIOLATION"
+        }
+      ]
+    },
+    {
+      "department_id": "EMERGENCY_DEPT",
+      "file": "data/synthetic_workbooks/EMERGENCY_DEPT_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "F11",
+          "type": "REF_ERROR",
+          "ground_truth": "=SUM(F3:F10)"
+        },
+        {
+          "cell": "G11",
+          "type": "DIV_ZERO"
+        }
+      ]
+    },
+    {
+      "department_id": "MEDICAL_ICU",
+      "file": "data/synthetic_workbooks/MEDICAL_ICU_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "F11",
+          "type": "REF_ERROR",
+          "ground_truth": "=SUM(F3:F10)"
+        },
+        {
+          "cell": "G11",
+          "type": "BROKEN_PATH"
+        }
+      ]
+    },
+    {
+      "department_id": "CARDIAC_ICU",
+      "file": "data/synthetic_workbooks/CARDIAC_ICU_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "F11",
+          "type": "REF_ERROR",
+          "ground_truth": "=SUM(F3:F10)"
+        },
+        {
+          "cell": "G11",
+          "type": "VALUE_ERROR",
+          "ground_truth": "=SUM(G3:G10)"
+        }
+      ]
+    },
+    {
+      "department_id": "PHARMACY_STERILE",
+      "file": "data/synthetic_workbooks/PHARMACY_STERILE_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "F11",
+          "type": "REF_ERROR",
+          "ground_truth": "=SUM(F3:F10)"
+        },
+        {
+          "cell": "G11",
+          "type": "BROKEN_PATH"
+        }
+      ]
+    },
+    {
+      "department_id": "LABORATORY_STAT",
+      "file": "data/synthetic_workbooks/LABORATORY_STAT_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "F11",
+          "type": "REF_ERROR",
+          "ground_truth": "=SUM(F3:F10)"
+        },
+        {
+          "cell": "G11",
+          "type": "DIV_ZERO"
+        }
+      ]
+    },
+    {
+      "department_id": "ONCOLOGY_UNIT",
+      "file": "data/synthetic_workbooks/ONCOLOGY_UNIT_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "F11",
+          "type": "REF_ERROR",
+          "ground_truth": "=SUM(F3:F10)"
+        },
+        {
+          "cell": "G11",
+          "type": "BROKEN_PATH"
+        }
+      ]
+    },
+    {
+      "department_id": "PEDIATRICS",
+      "file": "data/synthetic_workbooks/PEDIATRICS_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "F11",
+          "type": "REF_ERROR",
+          "ground_truth": "=SUM(F3:F10)"
+        },
+        {
+          "cell": "G11",
+          "type": "VALUE_ERROR",
+          "ground_truth": "=SUM(G3:G10)"
+        }
+      ]
+    },
+    {
+      "department_id": "LABOR_DELIVERY",
+      "file": "data/synthetic_workbooks/LABOR_DELIVERY_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "F11",
+          "type": "REF_ERROR",
+          "ground_truth": "=SUM(F3:F10)"
+        },
+        {
+          "cell": "G11",
+          "type": "BROKEN_PATH"
+        }
+      ]
+    },
+    {
+      "department_id": "NEONATAL_ICU",
+      "file": "data/synthetic_workbooks/NEONATAL_ICU_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "F11",
+          "type": "REF_ERROR",
+          "ground_truth": "=SUM(F3:F10)"
+        },
+        {
+          "cell": "G11",
+          "type": "BROKEN_PATH"
+        }
+      ]
+    },
+    {
+      "department_id": "RADIOLOGY_IR",
+      "file": "data/synthetic_workbooks/RADIOLOGY_IR_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "F11",
+          "type": "DIV_ZERO"
+        }
+      ]
+    },
+    {
+      "department_id": "ENDOSCOPY",
+      "file": "data/synthetic_workbooks/ENDOSCOPY_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "E12",
+          "type": "BOUNDS_VIOLATION"
+        }
+      ]
+    },
+    {
+      "department_id": "DIALYSIS_UNIT",
+      "file": "data/synthetic_workbooks/DIALYSIS_UNIT_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "E12",
+          "type": "BOUNDS_VIOLATION"
+        }
+      ]
+    },
+    {
+      "department_id": "ORTHOPEDICS",
+      "file": "data/synthetic_workbooks/ORTHOPEDICS_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "G11",
+          "type": "TEMPLATE_REDESIGN"
+        }
+      ]
+    },
+    {
+      "department_id": "NEUROLOGY",
+      "file": "data/synthetic_workbooks/NEUROLOGY_2026_05.xlsx",
+      "injected_faults": [
+        {
+          "cell": "C11",
+          "type": "RANGE_DRIFT",
+          "ground_truth": "=SUM(C3:C10)"
+        },
+        {
+          "cell": "G11",
+          "type": "TEMPLATE_REDESIGN"
+        }
+      ]
+    },
+    {
+      "department_id": "TRANSPLANT_UNIT",
+      "file": "data/synthetic_workbooks/TRANSPLANT_UNIT_2026_05.xlsx",
+      "injected_faults": []
+    },
+    {
+      "department_id": "REHAB_SERVICES",
+      "file": "data/synthetic_workbooks/REHAB_SERVICES_2026_05.xlsx",
+      "injected_faults": []
+    }
+  ]
+}

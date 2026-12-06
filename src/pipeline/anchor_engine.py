@@ -30,7 +30,24 @@ class SemanticAnchorEngine:
                 if any(k in low for k in ["indicator", "adherence", "metric", "audit", "compliance"]):
                     if header_row is None or info["row"] < header_row:
                         header_row = info["row"]
-                if any(k in low for k in ["total", "summary", "monthly rate"]):
+
+        effective_header = header_row or 2
+        for coord, info in cells.items():
+            raw_str = str(info["raw"]).strip() if info["raw"] is not None else ""
+            if not info["is_formula"] and raw_str and info["row"] > effective_header:
+                low = raw_str.lower()
+                if any(
+                    k in low
+                    for k in [
+                        "total",
+                        "summary",
+                        "monthly rate",
+                        "composite",
+                        "overall",
+                        "department adherence",
+                        "unit adherence",
+                    ]
+                ):
                     if footer_row is None or info["row"] > footer_row:
                         footer_row = info["row"]
 
@@ -48,9 +65,9 @@ class SemanticAnchorEngine:
     ) -> Tuple[List[FaultEvent], Dict[str, AnchoredContext], List[Dict[str, Any]]]:
         """
         Returns:
-          - all_faults (explicit + newly discovered RANGE_DRIFT faults)
-          - anchor_contexts keyed by fault_id
-          - verified_clean_formulas (passed Filter 3 without drift)
+        - all_faults (explicit + newly discovered RANGE_DRIFT faults)
+        - anchor_contexts keyed by fault_id
+        - verified_clean_formulas (passed Filter 3 without drift)
         """
         all_faults = list(explicit_faults)
         anchor_contexts: Dict[str, AnchoredContext] = {}

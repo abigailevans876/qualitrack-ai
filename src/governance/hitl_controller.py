@@ -8,6 +8,7 @@ from fastapi import HTTPException
 from src.models import (
     AdjudicateRequest,
     MetricState,
+    PublishScorecardRequest,
     RejectWorkbookRequest,
     SignOffRequest,
     WorkbookStatus,
