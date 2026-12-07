@@ -4,6 +4,16 @@
 **Course:** CEN 4010 — Principles of Software Engineering  
 **GitHub Repository:** https://github.com/abigailevans876/qualitrack-ai
 
+## Live Demonstration / Quick Start
+
+Live demonstration: [https://abigailevans876.github.io/qualitrack-ai/](https://abigailevans876.github.io/qualitrack-ai/)
+
+Run the test suite:
+
+```bash
+python -m pytest -v
+```
+
 QualiTrack-AI is a bounded, human-governed clinical quality validation and formula repair platform designed for Florida acute-care hospitals. It automates the ingestion, parsing, semantic anchoring, confidence-gated repair ($C \ge 0.85$), and regulatory bounds validation ($0\% \le \text{rate} \le 100\%$) of decentralized departmental quality workbooks tracking The Joint Commission (TJC), CMS, Florida AHCA/DOH, and internal operational KPIs.
 
 ---
@@ -44,6 +54,7 @@ qualitrack-ai/
 ├── .gitignore
 ├── requirements.txt
 ├── run_app.py
+├── index.html
 ├── qualitrack-demo.html              # Zero-setup standalone hospital portal demo
 ├── data/
 │   └── synthetic_workbooks/          # 100% synthetic, PHI-free 22-workbook corpus
