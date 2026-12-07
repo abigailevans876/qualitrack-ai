@@ -2,5 +2,18 @@ qualitrack.db
 
 .DS_Store
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Local databases
+*.db
+*.sqlite3
+
+# Environment & IDE files
+.env
+.vscode/
+.idea/
