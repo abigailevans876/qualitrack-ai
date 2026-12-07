@@ -69,7 +69,7 @@ class PatchProposal(BaseModel):
     compiler_precheck: str  # PASSED | FAILED
     confidence_score: float
     s_anchor: float
-    s_ast_sim: float
+    s_token_sim: float
     s_compiler: float
     original_formula: str
     rationale: str

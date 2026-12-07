@@ -11,7 +11,7 @@ EXTERNAL_PATH_RE = re.compile(r"(\\\\[^\]]+|\[[^\]]+\.xls[xm]?\])", re.IGNORECAS
 
 
 class DependencyParser:
-    """Filter 2: Formula AST Tokenizer, Cell Dependency DAG builder, and Explicit Fault Scanner."""
+    """Filter 2: Formula tokenizer, cell dependency graph, and explicit fault scanner."""
 
     @staticmethod
     def tokenize_formula(formula: str) -> List[str]:

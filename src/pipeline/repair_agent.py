@@ -9,9 +9,9 @@ from src.pipeline.parser import DependencyParser
 
 class RepairAgent:
     """
-    Filter 4: Bounded AI Formula Repair Agent + Sandboxed Compiler Pre-Check.
+    Filter 4: Deterministic formula-repair heuristic + bounded evaluator pre-check.
     - Enforces zero-PHI egress (only structural tokens & header/footer labels).
-    - Computes C = 0.40 * S_anchor + 0.35 * S_AST_sim + 0.25 * S_compiler.
+    - Computes C = 0.40 * S_anchor + 0.35 * S_token_sim + 0.25 * S_compiler.
     - Suppresses proposals when C < 0.85, drift > 30%, or unresolvable path (NFR-08).
     """
 
@@ -125,14 +125,14 @@ class RepairAgent:
         # Anchor match ratio
         s_anchor = ctx.matched_anchors / max(ctx.total_expected_anchors, 1)
 
-        # Normalized token-level AST similarity against historical baseline
+        # Normalized formula-token similarity against the historical baseline
         prop_tokens = DependencyParser.tokenize_formula(proposed_formula)
         base_tokens = DependencyParser.tokenize_formula(ctx.historical_baseline_formula)
         max_len = max(len(prop_tokens), len(base_tokens), 1)
         dist = cls._levenshtein_tokens(prop_tokens, base_tokens)
-        s_ast_sim = max(0.0, 1.0 - (dist / max_len))
+        s_token_sim = max(0.0, 1.0 - (dist / max_len))
 
-        confidence = round(0.40 * s_anchor + 0.35 * s_ast_sim + 0.25 * s_compiler, 4)
+        confidence = round(0.40 * s_anchor + 0.35 * s_token_sim + 0.25 * s_compiler, 4)
 
         # Guardrail 3: Confidence gate >= 0.85 & compiler pre-check must pass
         if not passed or confidence < cls.CONFIDENCE_THRESHOLD:
@@ -145,7 +145,7 @@ class RepairAgent:
             compiler_precheck="PASSED",
             confidence_score=confidence,
             s_anchor=round(s_anchor, 4),
-            s_ast_sim=round(s_ast_sim, 4),
+            s_token_sim=round(s_token_sim, 4),
             s_compiler=s_compiler,
             original_formula=fault.corrupted_formula,
             rationale=rationale,

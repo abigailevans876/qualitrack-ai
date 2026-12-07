@@ -41,6 +41,8 @@ def test_full_17_workbook_benchmark_and_governance():
         gt_map = {item["cell"]: item for item in wb_entry["injected_faults"]}
         for item in faults_resp["items"]:
             if item["patch_proposal"] is not None:
+                assert "s_token_sim" in item["patch_proposal"]
+                assert "s_ast_sim" not in item["patch_proposal"]
                 gt = gt_map.get(item["cell_coordinate"], {}).get("ground_truth")
                 proposed_patches.append((item["patch_proposal"]["proposed_formula"], gt, item["patch_proposal"]["confidence_score"]))
 

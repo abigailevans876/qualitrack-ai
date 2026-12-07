@@ -87,7 +87,7 @@ async def upload_workbook(
         ),
     )
 
-    # Filter 2: AST Tokenizer, Cell DAG & Explicit Fault Scanner
+    # Filter 2: Formula Tokenizer, Cell Dependency Graph & Explicit Fault Scanner
     _dag, explicit_faults, healthy_formulas = DependencyParser.build_dag_and_isolate_faults(
         upload_id, department_id, sheet_matrix
     )
